@@ -29,7 +29,7 @@
     "@grammyjs/runner": "2.0.3",
     "@hono/node-server": "catalog:",
     "@webapp-kitchen-sink/config": "workspace:*",
-    "grammy": "1.46.0",
+    "grammy": "1.48.0",
     "hono": "catalog:",
     "pino": "catalog:",
     "pino-pretty": "catalog:",
