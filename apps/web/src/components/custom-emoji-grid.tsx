@@ -16,9 +16,9 @@ interface CustomEmojiGridProps {
   onClick: (id: string) => void;
 }
 
-const Player = lazy(() =>
-  import("@lottiefiles/react-lottie-player").then(({ Player }) => ({
-    default: Player,
+const DotLottieReact = lazy(() =>
+  import("@lottiefiles/dotlottie-react").then(({ DotLottieReact }) => ({
+    default: DotLottieReact,
   })),
 );
 
@@ -80,7 +80,7 @@ const EmojiButton = ({ emoji, isActive, onClick }: EmojiButtonProps) => {
           />
         ) : emoji.is_animated ? (
           <Suspense fallback="⌛">
-            <Player
+            <DotLottieReact
               src={emojiUrl}
               autoplay
               loop
