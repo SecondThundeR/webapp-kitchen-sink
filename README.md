@@ -1,6 +1,6 @@
 # Telegram Mini Apps Kitchen Sink
 
-A monorepo featuring every possible use case of Telegram Mini App SDK, covering all available public API. This monorepo runs on **Node 26** with **pnpm** as the package manager, **Hono** as the API framework, **Grammy** as the Telegram Bot framework, and **React + Vite** for the frontend. Backend apps are bundled with **tsdown** for production. Currently designed for seamless deployment on Railway with end-to-end type safety between frontend and backend.
+A monorepo featuring every possible use case of Telegram Mini App SDK, covering all available public API. This monorepo runs on **Node 26** with **pnpm** as the package manager, **Hono** as the API framework, **Grammy** as the Telegram Bot framework, and **React + Vite** for the frontend. Backend apps are bundled with **tsdown** for production. The bot and API run on Railway. Deploy the frontend as a Telegram Serverless Mini App to use the Serverless API. The frontend and Hono API share TypeScript types.
 
 [Demo](https://t.me/webappkitchensink_bot)
 
@@ -15,9 +15,9 @@ webapp-kitchen-sink/
 ├── apps/
 │   ├── api/          # Hono backend server
 │   ├── bot/          # Grammy Telegram bot
-│   └── web/          # React + Vite frontend (served by nginx in prod)
-│       ├── Dockerfile           # Multi-stage build → nginx:alpine
-│       └── nginx.conf.template  # Deployed config, $PORT rendered by envsubst
+│   └── web/          # React + Vite frontend on Telegram Serverless
+│       ├── tgcloud.jsonc           # Serves the Vite dist/ build
+│       └── tgcloud/endpoints/      # Mini App endpoints, including ping.js
 ├── packages/
 │   ├── config/       # Shared env config (valibot)
 │   └── contracts/    # Shared type definitions
@@ -36,14 +36,14 @@ webapp-kitchen-sink/
 | `BOT_TOKEN`              | Yes      | Token for Telegram's Bot                                                                   |
 | `PAYMENT_PROVIDER_TOKEN` | Yes      | Test token for payment provider. Better to use Smart Glocal Test token                     |
 | `PORT`                   | No       | Server port. Defaults to `3000`. Railway sets this automatically                           |
-| `FRONTEND_URL`           | Yes      | Frontend origin for CORS. Use `${{web.RAILWAY_PUBLIC_DOMAIN}}` to reference the UI service |
+| `FRONTEND_URL`           | Yes      | Telegram-hosted Mini App origin for CORS and CSRF, including https:// and no trailing slash |
 
 ### Bot Service
 
 | Variable              | Required | Description                                                                                                                                        |
 | --------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `BOT_TOKEN`           | Yes      | Token for Telegram's Bot                                                                                                                           |
-| `WEB_APP_URL`         | Yes      | Frontend origin for Web App keyboard. Use `${{web.RAILWAY_PUBLIC_DOMAIN}}` to reference the UI service                                             |
+| `WEB_APP_URL`         | Yes      | Telegram-hosted Mini App URL used by the bot’s launch buttons                                             |
 | `BOT_MODE`            | Yes      | Use this to launch bot in `polling` or `webhook` mode                                                                                              |
 | `LOG_LEVEL`           | No       | Level for pino logger. Defaults to `info`                                                                                                          |
 | `DEBUG`               | No       | Enable verbose logging. Defaults to `false`                                                                                                        |
@@ -53,13 +53,12 @@ webapp-kitchen-sink/
 | `SERVER_HOST`         | No       | Bot's backend host. Required if `BOT_MODE` is set to `webhook`                                                                                     |
 | `SERVER_PORT`         | No       | Bot's backend port. Required if `BOT_MODE` is set to `webhook`                                                                                     |
 
-### Web Service
+### Mini App frontend
 
-| Variable       | Required | Description                                                                                                               |
-| -------------- | -------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `VITE_API_URL` | Yes      | API base URL. Use `${{api.RAILWAY_PRIVATE_DOMAIN}}` for private networking or `${{api.RAILWAY_PUBLIC_DOMAIN}}` for public |
-
-> The web service is served by nginx. `PORT` is consumed at **run time**: the Dockerfile renders `apps/web/nginx.conf.template` through `envsubst '$PORT'` on container start, so nginx listens on whatever `PORT` is set to (the image defaults it to `3001`). Railway sets this automatically. In local development `PORT` instead picks the Vite dev server port, via `apps/web/.env`.
+| Variable       | Required | Description                                                 |
+| -------------- | -------- | ----------------------------------------------------------- |
+| `VITE_API_URL` | Yes      | Public HTTPS origin of the Hono API, embedded at build time |
+| `PORT`         | No       | Local Vite dev server port. Defaults to `3001`               |
 
 ## Local Development
 
@@ -110,11 +109,23 @@ VITE_API_URL=<url from tunnel>
 PORT=3001
 ```
 
-## Telegram Serverless demo
+## Deploy the Mini App to Telegram Serverless
 
-The Handlers playground includes `Serverless.call`. On Telegram Serverless it calls the bundled `ping` endpoint and displays its reply. On Railway the card explains where to run it.
+The Handlers playground uses `Telegram.WebApp.Serverless.call()` to call the bundled `ping` endpoint. Telegram serves the Mini App and the endpoint from the same origin.
 
-To run this example in a Telegram Serverless project, use `apps/web` as the project root and build the web app with its usual `VITE_API_URL`. The included `tgcloud.jsonc` points to the Vite `dist` directory. From a linked Telegram Serverless project, deploy both the endpoint and static build with `npx tgcloud push tgcloud/endpoints/ping.js` and `npx tgcloud push dist/`. Open the project’s Mini App URL through Telegram with init data and select **Handlers → Serverless.call → Call ping**. The expected reply is `{"message":"pong"}`. For the Hono-backed demos, configure the API’s `FRONTEND_URL` to allow that Mini App origin. [Telegram Serverless hosting guide](https://core.telegram.org/bots/serverless#mini-app-front-end)
+For the first deployment, enable Serverless for your bot in BotFather. From the repo root, link the web app using the token from **Serverless → CLI Access**.
+
+```bash
+(cd apps/web && npx --yes --package=@tgcloud/cli@0.2.0 tgcloud login)
+```
+
+Set `VITE_API_URL` to the public HTTPS origin of your Railway API in `apps/web/.env.production.local` or in your shell. Run the deploy command from the repo root for each release.
+
+```bash
+pnpm deploy:serverless
+```
+
+The command builds the frontend and pushes `dist/` and the `ping` endpoint together. On the first deployment, set the Mini App URL in BotFather and the Railway bot’s `WEB_APP_URL` to the address printed by the CLI. Set the Railway API’s `FRONTEND_URL` to that origin. Open the Mini App through Telegram and select **Handlers → Serverless.call → Call ping** to verify the reply `{"message":"pong"}`. [Telegram Serverless hosting guide](https://core.telegram.org/bots/serverless#mini-app-front-end)
 
 ## Railway Deployment
 
@@ -136,19 +147,6 @@ To run this example in a Telegram Serverless project, use `apps/web` as the proj
 | Start Command | `pnpm --filter @webapp-kitchen-sink/bot start` |
 | Watch Paths   | `apps/bot/**`, `packages/**`                   |
 
-#### Web Service
-
-Built and served via Docker — multi-stage build produces an `nginx:alpine` image serving the Vite output on port 3001. Idle RAM is ~5–15 MB (no Node runtime).
-
-| Setting         | Value                                  |
-| --------------- | -------------------------------------- |
-| Builder         | Dockerfile                             |
-| Dockerfile Path | `apps/web/Dockerfile`                  |
-| Root Directory  | _empty_ (must be repo root)            |
-| Watch Paths     | `apps/web/**`, `packages/contracts/**` |
-
-> The build context must be the repo root because the Dockerfile installs from the workspace lockfile. Do not set Root Directory to `apps/web` — relative `COPY` paths would break.
-
 ### Health Checks
 
 The API includes a health endpoint at `/health`. Configure Railway's health check:
@@ -166,6 +164,7 @@ The API includes a health endpoint at `/health`. Configure Railway's health chec
 | -------------------- | --------------------------------------------------- |
 | `pnpm dev`           | Start all services in development mode              |
 | `pnpm build`         | Build all packages (bot + api bundles, web bundle)  |
+| `pnpm deploy:serverless` | Build and deploy the Mini App and its ping endpoint to Telegram |
 | `pnpm typecheck`     | Run `tsc` across the workspace (project references) |
 | `pnpm lint`          | Check for linting issues                            |
 | `pnpm lint:write`    | Fix linting issues automatically                    |
@@ -195,7 +194,7 @@ The API includes a health endpoint at `/health`. Configure Railway's health chec
 | Script           | Description                                                        |
 | ---------------- | ------------------------------------------------------------------ |
 | `pnpm dev`       | Start Vite dev server                                              |
-| `pnpm build`     | Build for production (output → `dist/`, served by nginx in Docker) |
+| `pnpm build`     | Build the production frontend into `dist/` for Telegram Serverless |
 | `pnpm preview`   | Preview production build locally (Vite, not used in deployment)    |
 | `pnpm typecheck` | Type-check the React app                                           |
 

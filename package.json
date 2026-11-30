@@ -13,6 +13,7 @@
     "dev": "turbo run dev",
     "start": "turbo run start",
     "build": "turbo run build",
+    "deploy:serverless": "pnpm --filter @webapp-kitchen-sink/web run deploy:serverless",
     "typecheck": "turbo run typecheck",
     "lint": "turbo run lint",
     "lint:write": "turbo run lint:write",
