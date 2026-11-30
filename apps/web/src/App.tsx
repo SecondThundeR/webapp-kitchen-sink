@@ -93,7 +93,7 @@ function App() {
               : "Could not reach the API"}
           </AlertTitle>
           <AlertDescription className="space-y-3">
-            <p>
+            <p className="mb-2">
               {validationError instanceof ApiError
                 ? validationError.message
                 : "Check your internet connection and try again."}
