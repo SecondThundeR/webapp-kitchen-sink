@@ -53,3 +53,5 @@ jobs:
       - run: pnpm --filter @webapp-kitchen-sink/web test
       - run: pnpm typecheck
       - run: pnpm build
+        env:
+          VITE_API_URL: https://api.example.test
