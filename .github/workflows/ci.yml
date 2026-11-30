@@ -50,5 +50,6 @@ jobs:
             turbo-${{ runner.os }}-
 
       - run: pnpm lint
+      - run: pnpm --filter @webapp-kitchen-sink/web test
       - run: pnpm typecheck
       - run: pnpm build

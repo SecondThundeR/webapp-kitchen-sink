@@ -77,7 +77,10 @@ export const PricesInputs = withFieldGroup({
                         }}
                       >
                         {(field) => (
-                          <field.NumberField placeholder="Enter price" />
+                          <field.NumberField
+                            step={singleItem ? 1 : "any"}
+                            placeholder="Enter price"
+                          />
                         )}
                       </group.AppField>
                     </FieldGroup>

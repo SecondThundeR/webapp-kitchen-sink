@@ -59,6 +59,7 @@ export const TipsInputs = withForm({
                           {(field) => (
                             <field.NumberField
                               orientation="horizontal"
+                              step="any"
                               max={maxTipAmount}
                               placeholder="Enter tip"
                             />

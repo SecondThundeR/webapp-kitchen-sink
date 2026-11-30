@@ -112,6 +112,7 @@ export const CurrencyInvoice = () => {
           >
             {(field) => (
               <field.NumberField
+                step="any"
                 label="Max tip amount"
                 placeholder="Enter max tip amount"
               />

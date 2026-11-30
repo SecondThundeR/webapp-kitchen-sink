@@ -3,6 +3,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { createInvoiceLink, createStarsInvoiceLink } from "@/lib/queries";
 import { WebApp } from "@/lib/web-app";
+import { regularInvoicePayload } from "./regular-invoice-payload";
 import type { InvoiceSchema, StarsInvoiceSchema } from "./schemas";
 
 type HandlePaymentData = InvoiceSchema | StarsInvoiceSchema;
@@ -13,45 +14,31 @@ export const useInvoice = () => {
   const [isInvoicePending, setIsInvoicePending] = useState(false);
   const { mutateAsync: mutateInvoiceAsync } = useMutation({
     mutationFn: createInvoiceLink,
-    onError: (error) => toast.error(error.message),
   });
   const { mutateAsync: mutateStarsInvoiceAsync } = useMutation({
     mutationFn: createStarsInvoiceLink,
-    onError: (error) => toast.error(error.message),
   });
 
   const handlePayment = async (data: HandlePaymentData) => {
-    let url: string;
-
-    if ("currency" in data) {
-      const result = await mutateInvoiceAsync({
-        ...data,
-        suggested_tip_amounts: data.suggested_tip_amounts
-          ?.map(({ tip }) => tip * 100)
-          .sort((a, b) => a - b),
-        max_tip_amount: data.max_tip_amount
-          ? data.max_tip_amount * 100
-          : undefined,
-        prices: data.prices.map((price) => ({
-          ...price,
-          amount: price.amount * 100,
-        })),
-      });
-      url = result.url;
-    } else {
-      const { is_subscription_enabled, ...invoiceData } = data;
-      const result = await mutateStarsInvoiceAsync({
-        ...invoiceData,
-        subscription_period: is_subscription_enabled
-          ? SUBSCRIPTION_30_DAYS_IN_SECONDS
-          : undefined,
-      });
-      url = result.url;
-    }
-
-    setIsInvoicePending(true);
-
     try {
+      let url: string;
+
+      if ("currency" in data) {
+        const result = await mutateInvoiceAsync(regularInvoicePayload(data));
+        url = result.url;
+      } else {
+        const { is_subscription_enabled, ...invoiceData } = data;
+        const result = await mutateStarsInvoiceAsync({
+          ...invoiceData,
+          subscription_period: is_subscription_enabled
+            ? SUBSCRIPTION_30_DAYS_IN_SECONDS
+            : undefined,
+        });
+        url = result.url;
+      }
+
+      setIsInvoicePending(true);
+
       WebApp.openInvoice(url, (status) => {
         switch (status) {
           case "paid":
@@ -59,6 +46,9 @@ export const useInvoice = () => {
             break;
           case "cancelled":
             toast.warning("Payment was cancelled");
+            break;
+          case "pending":
+            toast.info("Payment is still processing");
             break;
           case "failed":
             toast.error("Failed to pay for invoice");
