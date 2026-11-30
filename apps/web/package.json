@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "vite",
     "build": "NODE_ENV=production vite build",
-    "deploy:serverless": "pnpm run build && npx --yes --package=@tgcloud/cli@0.2.0 tgcloud push tgcloud/endpoints/ping.js dist/",
+    "deploy:serverless": "pnpm run build && railway run --environment production --service bot -- node scripts/deploy-serverless.mjs",
     "test": "node --test test/*.test.ts",
     "typecheck": "tsc -p tsconfig.app.json",
     "lint": "biome check",

@@ -47,7 +47,7 @@ webapp-kitchen-sink/
 | `BOT_MODE`            | Yes      | Use this to launch bot in `polling` or `webhook` mode                                                                                              |
 | `LOG_LEVEL`           | No       | Level for pino logger. Defaults to `info`                                                                                                          |
 | `DEBUG`               | No       | Enable verbose logging. Defaults to `false`                                                                                                        |
-| `BOT_WEBHOOK`         | No       | Bot's backend origin for webhook. Use `${{bot.RAILWAY_PUBLIC_LOGIN}}` as origin. Required if `BOT_MODE` is set to `webhook`                        |
+| `BOT_WEBHOOK`         | No       | Full public HTTPS URL of the bot's `/webhook` route. Required if `BOT_MODE` is set to `webhook`                        |
 | `BOT_WEBHOOK_SECRET`  | No       | Secret data for validating webhook requests. Use `openssl rand --hex 32` to generate new one. Required if `BOT_MODE` is set to `webhook`           |
 | `BOT_ALLOWED_UPDATES` | No       | List of allowed update types. Useful if you want to receive certain updates from the Bot API, rather than just those that are delivered by default |
 | `SERVER_HOST`         | No       | Bot's backend host. Required if `BOT_MODE` is set to `webhook`                                                                                     |
@@ -119,13 +119,15 @@ For the first deployment, enable Serverless for your bot in BotFather. From the 
 (cd apps/web && npx --yes --package=@tgcloud/cli@0.2.0 tgcloud login)
 ```
 
-Set `VITE_API_URL` to the public HTTPS origin of your Railway API in `apps/web/.env.production.local` or in your shell. Run the deploy command from the repo root for each release.
+Set `VITE_API_URL` to the public HTTPS origin of your Railway API in `apps/web/.env.production.local` or in your shell. Sign in to the Railway CLI with `railway login` and link the checkout to the bot’s Railway project with `railway link`. The deploy command reads the webhook URL, secret and allowed update types from the production `bot` service after the frontend build.
+
+Run the deploy command from the repo root for each release.
 
 ```bash
 pnpm deploy:serverless
 ```
 
-The command builds the frontend and pushes `dist/` and the `ping` endpoint together. On the first deployment, set the Mini App URL in BotFather and the Railway bot’s `WEB_APP_URL` to the address printed by the CLI. Set the Railway API’s `FRONTEND_URL` to that origin. Open the Mini App through Telegram and select **Handlers → Serverless.call → Call ping** to verify the reply `{"message":"pong"}`. [Telegram Serverless hosting guide](https://core.telegram.org/bots/serverless#mini-app-front-end)
+The command builds the frontend and pushes `dist/` and the `ping` endpoint together. A Serverless push can clear the external webhook, so the deploy command then registers the Railway webhook again and checks its URL. Queued updates are preserved. On the first deployment, set the Mini App URL in BotFather and the Railway bot’s `WEB_APP_URL` to the address printed by the CLI. Set the Railway API’s `FRONTEND_URL` to that origin. Open the Mini App through Telegram and select **Handlers → Serverless.call → Call ping** to verify the reply `{"message":"pong"}`. [Telegram Serverless hosting guide](https://core.telegram.org/bots/serverless#mini-app-front-end)
 
 ## Railway Deployment
 
