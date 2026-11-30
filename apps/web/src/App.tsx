@@ -3,7 +3,6 @@ import { BanIcon, CircleAlertIcon } from "lucide-react";
 import { RouterProvider } from "react-router";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { API_BASE_URL } from "@/lib/api";
 import { ApiError } from "@/lib/api-error";
 import { launchMode } from "@/lib/launch-params";
 import { WebApp } from "@/lib/web-app";
@@ -84,7 +83,8 @@ function App() {
   return (
     <>
       {validationError && (
-        <Alert className="mb-3">
+        <Alert className="mb-3 gap-y-1 px-4 py-4">
+          <CircleAlertIcon className="size-5 text-muted-foreground" />
           <AlertTitle>
             {validationError instanceof ApiError
               ? validationError.status === 401
@@ -92,10 +92,12 @@ function App() {
                 : "API session check failed"
               : "Could not reach the API"}
           </AlertTitle>
-          <AlertDescription>
-            {validationError instanceof ApiError
-              ? validationError.message
-              : `Check your connection to ${API_BASE_URL}.`}
+          <AlertDescription className="space-y-3">
+            <p>
+              {validationError instanceof ApiError
+                ? validationError.message
+                : "Check your internet connection and try again."}
+            </p>
             <Button
               type="button"
               variant="outline"
