@@ -41,7 +41,7 @@ export const HANDLERS_MAPPING = [
   },
   {
     name: "isClosingConfirmationEnabled",
-    version: "6.1",
+    version: "6.2",
     Component: ClosingConfirmation,
   },
 
@@ -87,7 +87,7 @@ export const HANDLERS_MAPPING = [
   },
   {
     name: "isVerticalSwipesEnabled",
-    version: "7.1",
+    version: "7.7",
     Component: VerticalSwipes,
   },
   {

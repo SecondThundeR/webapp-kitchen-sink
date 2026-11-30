@@ -20,11 +20,11 @@ export const DownloadFile = () => {
     schema,
     defaultValues: { url: "", file_name: "" },
     onExecute: (params) =>
-      WebApp.downloadFile(params, (success) => {
-        if (success) {
-          toast.success("Successfully downloaded file");
+      WebApp.downloadFile(params, (accepted) => {
+        if (accepted) {
+          toast.success("Download accepted");
         } else {
-          toast.error("Failed to download file");
+          toast.info("Download declined");
         }
       }),
   });
