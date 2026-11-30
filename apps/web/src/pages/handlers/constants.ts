@@ -12,6 +12,7 @@ import { ReadTextFromClipboard } from "./components/read-text-from-clipboard";
 import { RequestChat } from "./components/request-chat";
 import { RequestContact } from "./components/request-contact";
 import { RequestWriteAccess } from "./components/request-write-access";
+import { ServerlessCall } from "./components/serverless-call";
 import { SetEmojiStatus } from "./components/set-emoji-status";
 import { ShareMessage } from "./components/share-message";
 import { ShareToStory } from "./components/share-to-story";
@@ -22,6 +23,10 @@ import { SwitchInlineQuery } from "./components/switch-inline-query";
 import { VerticalSwipes } from "./components/vertical-swipes";
 
 export const HANDLERS_MAPPING = [
+  {
+    name: "Serverless.call",
+    Component: ServerlessCall,
+  },
   {
     name: "close",
     Component: Close,

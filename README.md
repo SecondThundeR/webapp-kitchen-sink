@@ -110,6 +110,12 @@ VITE_API_URL=<url from tunnel>
 PORT=3001
 ```
 
+## Telegram Serverless demo
+
+The Handlers playground includes `Serverless.call`. On Telegram Serverless it calls the bundled `ping` endpoint and displays its reply. On Railway the card explains where to run it.
+
+To run this example in a Telegram Serverless project, use `apps/web` as the project root and build the web app with its usual `VITE_API_URL`. The included `tgcloud.jsonc` points to the Vite `dist` directory. From a linked Telegram Serverless project, deploy both the endpoint and static build with `npx tgcloud push tgcloud/endpoints/ping.js` and `npx tgcloud push dist/`. Open the project’s Mini App URL through Telegram with init data and select **Handlers → Serverless.call → Call ping**. The expected reply is `{"message":"pong"}`. For the Hono-backed demos, configure the API’s `FRONTEND_URL` to allow that Mini App origin. [Telegram Serverless hosting guide](https://core.telegram.org/bots/serverless#mini-app-front-end)
+
 ## Railway Deployment
 
 ### Service Configuration

@@ -38,3 +38,6 @@ yarn-error.log*
 .idea
 stats.html
 .tsbuildinfo
+
+# Telegram Serverless local project state
+.tgcloud/
