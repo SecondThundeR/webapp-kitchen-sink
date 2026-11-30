@@ -1,7 +1,7 @@
 import { FrownIcon, XIcon } from "lucide-react";
 import { useDeferredValue, useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
-import { DemoLinks } from "@/components/demo-links";
+import { DemoLinksContext } from "@/components/demo-links";
 import {
   Empty,
   EmptyHeader,
@@ -109,17 +109,19 @@ export const HandlersPage = () => {
             <section
               key={name}
               aria-label={name}
-              className="flex flex-col gap-2 pb-3"
+              className="pb-3 [&_[data-slot=card-header]+[data-slot=card-content]]:-mt-2 [&_[data-slot=card-header]+form_[data-slot=card-content]]:-mt-2"
             >
-              <Component />
-              <DemoLinks
-                source={source}
-                docs={
-                  docs ??
-                  `initializing-mini-apps:~:text=${encodeURIComponent(name)}`
-                }
-                serverSource={serverSource}
-              />
+              <DemoLinksContext.Provider
+                value={{
+                  source,
+                  serverSource,
+                  docs:
+                    docs ??
+                    `initializing-mini-apps:~:text=${encodeURIComponent(name)}`,
+                }}
+              >
+                <Component />
+              </DemoLinksContext.Provider>
             </section>
           ),
         )

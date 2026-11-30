@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { DemoLinks, DemoLinksContext } from "@/components/demo-links"
 
 function Card({
   className,
@@ -34,15 +35,19 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
+  const links = React.useContext(DemoLinksContext)
   return (
-    <div
-      data-slot="card-title"
-      className={cn(
-        "text-base leading-snug font-medium group-data-[size=sm]/card:text-sm",
-        className
-      )}
-      {...props}
-    />
+    <>
+      <div
+        data-slot="card-title"
+        className={cn(
+          "text-base leading-snug font-medium group-data-[size=sm]/card:text-sm",
+          className
+        )}
+        {...props}
+      />
+      {links && <DemoLinks {...links} compact />}
+    </>
   )
 }
 

@@ -1,4 +1,5 @@
 import { BookOpenIcon, CodeXmlIcon, ServerIcon } from "lucide-react";
+import { createContext } from "react";
 
 const REPO = "https://github.com/SecondThundeR/webapp-kitchen-sink";
 
@@ -8,7 +9,14 @@ interface DemoLinksProps {
   serverSource?: string;
 }
 
-export function DemoLinks({ source, docs, serverSource }: DemoLinksProps) {
+export const DemoLinksContext = createContext<DemoLinksProps | null>(null);
+
+export function DemoLinks({
+  source,
+  docs,
+  serverSource,
+  compact = false,
+}: DemoLinksProps & { compact?: boolean }) {
   const links = [
     {
       label: "Source",
@@ -32,7 +40,11 @@ export function DemoLinks({ source, docs, serverSource }: DemoLinksProps) {
   return (
     <ul
       aria-label="Demo references"
-      className="mt-1 mb-1 flex max-w-full flex-wrap gap-2 pointer-coarse:mt-0"
+      className={
+        compact
+          ? "mt-1 flex max-w-full flex-wrap gap-1 pointer-coarse:mt-0"
+          : "mt-1 mb-1 flex max-w-full flex-wrap gap-2 pointer-coarse:mt-0"
+      }
     >
       {links.map(({ label, href, icon: Icon }) => (
         <li key={href}>
@@ -42,7 +54,9 @@ export function DemoLinks({ source, docs, serverSource }: DemoLinksProps) {
             target="_blank"
             rel="noreferrer"
           >
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground ${compact ? "px-2 py-0.5 text-[11px]" : "px-3 py-1.5 text-xs"}`}
+            >
               <Icon aria-hidden="true" size={14} />
               {label}
             </span>
