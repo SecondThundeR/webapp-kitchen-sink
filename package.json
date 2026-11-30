@@ -5,7 +5,7 @@
   "type": "commonjs",
   "license": "MIT",
   "engines": {
-    "node": ">=24.22.3",
+    "node": "26.13.1",
     "pnpm": ">=12.23.0"
   },
   "scripts": {

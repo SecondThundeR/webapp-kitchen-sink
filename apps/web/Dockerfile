@@ -1,7 +1,7 @@
-FROM node:24.22.3-alpine AS builder
+FROM node:26.13.1-alpine AS builder
 WORKDIR /repo
 
-RUN corepack enable && corepack prepare pnpm@12.23.0 --activate
+RUN npm install --global pnpm@12.23.0
 
 # Copy workspace metadata first so dependency install caches across source changes
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json .npmrc ./

@@ -1,6 +1,6 @@
 # Telegram Mini Apps Kitchen Sink
 
-A monorepo featuring every possible use case of Telegram Mini App SDK, covering all available public API. This monorepo runs on **Node 24** with **pnpm** as the package manager, **Hono** as the API framework, **Grammy** as the Telegram Bot framework, and **React + Vite** for the frontend. Backend apps are bundled with **tsdown** for production. Currently designed for seamless deployment on Railway with end-to-end type safety between frontend and backend.
+A monorepo featuring every possible use case of Telegram Mini App SDK, covering all available public API. This monorepo runs on **Node 26** with **pnpm** as the package manager, **Hono** as the API framework, **Grammy** as the Telegram Bot framework, and **React + Vite** for the frontend. Backend apps are bundled with **tsdown** for production. Currently designed for seamless deployment on Railway with end-to-end type safety between frontend and backend.
 
 [Demo](https://t.me/webappkitchensink_bot)
 
@@ -65,7 +65,7 @@ webapp-kitchen-sink/
 
 ### Prerequisites
 
-- [Node](https://nodejs.org) 24.22.3 (see `.nvmrc`)
+- [Node](https://nodejs.org) 26.13.1 (see `.nvmrc`)
 - [pnpm](https://pnpm.io) 12.23.0 and higher
 
 Both are enforced via `engine-strict=true` in `.npmrc`. A `preinstall` hook also blocks `npm`/`yarn`.
