@@ -25,7 +25,7 @@ export const ThemeParamsPage = () => {
 
   return (
     <div className="flex flex-col gap-2">
-      <h1 className="text-2xl font-semibold tracking-tight pb-2">
+      <h1 className="text-2xl font-semibold tracking-tight">
         Theme Params Playground
       </h1>
       <DemoLinks source="apps/web/src/pages/theme-params/" docs="themeparams" />

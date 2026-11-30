@@ -25,7 +25,7 @@ const AccelerometerComponent = () => {
 
   return (
     <div className="flex flex-col gap-2">
-      <h1 className="text-2xl font-semibold tracking-tight pb-2">
+      <h1 className="text-2xl font-semibold tracking-tight">
         Accelerometer Playground
       </h1>
       <DemoLinks

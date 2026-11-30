@@ -1,5 +1,4 @@
 import { BookOpenIcon, CodeXmlIcon, ServerIcon } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
 
 const REPO = "https://github.com/SecondThundeR/webapp-kitchen-sink";
 
@@ -12,7 +11,7 @@ interface DemoLinksProps {
 export function DemoLinks({ source, docs, serverSource }: DemoLinksProps) {
   const links = [
     {
-      label: "View source",
+      label: "Source",
       icon: CodeXmlIcon,
       href: `${REPO}/${source.endsWith("/") ? "tree" : "blob"}/main/${source}`,
     },
@@ -25,7 +24,7 @@ export function DemoLinks({ source, docs, serverSource }: DemoLinksProps) {
     });
   }
   links.push({
-    label: "Telegram docs",
+    label: "Docs",
     icon: BookOpenIcon,
     href: `https://core.telegram.org/bots/webapps#${docs}`,
   });
@@ -33,23 +32,20 @@ export function DemoLinks({ source, docs, serverSource }: DemoLinksProps) {
   return (
     <ul
       aria-label="Demo references"
-      className="flex w-fit max-w-full flex-wrap gap-1 rounded-xl border border-border bg-muted/30 p-1"
+      className="mt-1 mb-1 flex max-w-full flex-wrap gap-2 pointer-coarse:mt-0"
     >
       {links.map(({ label, href, icon: Icon }) => (
         <li key={href}>
           <a
-            className={buttonVariants({
-              variant: "ghost",
-              size: "sm",
-              className:
-                "min-h-9 text-muted-foreground hover:text-foreground pointer-coarse:min-h-11",
-            })}
+            className="inline-flex items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:min-h-11"
             href={href}
             target="_blank"
             rel="noreferrer"
           >
-            <Icon aria-hidden="true" data-icon="inline-start" />
-            {label}
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
+              <Icon aria-hidden="true" size={14} />
+              {label}
+            </span>
           </a>
         </li>
       ))}
