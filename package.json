@@ -6,7 +6,7 @@
   "license": "MIT",
   "engines": {
     "node": ">=24.22.3",
-    "pnpm": ">=12.21.0"
+    "pnpm": ">=12.23.0"
   },
   "scripts": {
     "preinstall": "npx only-allow pnpm",
@@ -20,9 +20,9 @@
     "clean:modules": "bash -lc 'find . -type d -name node_modules -prune -print -exec rm -rf {} \\; && rm -f pnpm-lock.yaml'"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.8",
+    "@biomejs/biome": "2.6.9",
     "turbo": "2.11.13",
     "typescript": "7.0.2"
   },
-  "packageManager": "pnpm@12.21.0"
+  "packageManager": "pnpm@12.23.0"
 }
