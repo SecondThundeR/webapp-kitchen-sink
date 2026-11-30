@@ -1,8 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { BanIcon, CircleAlertIcon } from "lucide-react";
-import { useEffect } from "react";
 import { RouterProvider } from "react-router";
-import { toast } from "sonner";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { API_BASE_URL } from "@/lib/api";
+import { ApiError } from "@/lib/api-error";
 import { launchMode } from "@/lib/launch-params";
 import { WebApp } from "@/lib/web-app";
 import { SendData } from "./components/send-data";
@@ -18,7 +20,11 @@ import { validateSession } from "./lib/queries";
 import { router } from "./routes";
 
 function App() {
-  const { error: validationError } = useQuery({
+  const {
+    error: validationError,
+    refetch,
+    isFetching,
+  } = useQuery({
     queryKey: ["validate"],
     queryFn: validateSession,
     enabled: !!WebApp.initData,
@@ -29,12 +35,6 @@ function App() {
   });
 
   useThemeSync();
-
-  useEffect(() => {
-    if (validationError) {
-      toast.error(`Invalid session: ${validationError.message}`);
-    }
-  }, [validationError]);
 
   if (!WebApp.initData) {
     if (launchMode === "keyboard") {
@@ -50,8 +50,8 @@ function App() {
                 You launched this application via KeyboardButton
                 <br />
                 <br />
-                In this mode, app doesn't recieve initData and backend can't
-                validate who accessed this app
+                In this mode, Telegram provides no init data for the API to
+                validate.
                 <br />
                 <br />
                 However, in this mode you can use sendData API to communicate
@@ -81,7 +81,36 @@ function App() {
     );
   }
 
-  return <RouterProvider router={router} />;
+  return (
+    <>
+      {validationError && (
+        <Alert className="mb-3">
+          <AlertTitle>
+            {validationError instanceof ApiError
+              ? validationError.status === 401
+                ? "Telegram session rejected"
+                : "API session check failed"
+              : "Could not reach the API"}
+          </AlertTitle>
+          <AlertDescription>
+            {validationError instanceof ApiError
+              ? validationError.message
+              : `Check your connection to ${API_BASE_URL}.`}
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={isFetching}
+              onClick={() => void refetch()}
+            >
+              {isFetching ? "Retrying…" : "Retry session check"}
+            </Button>
+          </AlertDescription>
+        </Alert>
+      )}
+      <RouterProvider router={router} />
+    </>
+  );
 }
 
 export default App;
