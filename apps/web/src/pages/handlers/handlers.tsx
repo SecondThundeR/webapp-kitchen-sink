@@ -106,7 +106,11 @@ export const HandlersPage = () => {
       ) : (
         filteredHandlersMapping.map(
           ({ name, Component, source, serverSource, docs }) => (
-            <section key={name} aria-label={name} className="space-y-2 pb-2">
+            <section
+              key={name}
+              aria-label={name}
+              className="flex flex-col gap-2 pb-3"
+            >
               <Component />
               <DemoLinks
                 source={source}
