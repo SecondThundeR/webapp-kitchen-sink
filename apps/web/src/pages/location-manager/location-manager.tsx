@@ -2,6 +2,7 @@ import { BanIcon, LocateOffIcon } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 import { toast } from "sonner";
 import type { LocationData } from "telegram-web-app";
+import { DemoLinks } from "@/components/demo-links";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -125,6 +126,10 @@ const LocationManagerComponent = () => {
       <h1 className="text-2xl font-semibold tracking-tight">
         Location Manager Playground
       </h1>
+      <DemoLinks
+        source="apps/web/src/pages/location-manager/"
+        docs="locationmanager"
+      />
       <div className="grid grid-cols-2 gap-2">
         <Card>
           <CardHeader>

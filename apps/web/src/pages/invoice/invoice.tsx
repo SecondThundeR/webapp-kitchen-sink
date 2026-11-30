@@ -1,3 +1,4 @@
+import { DemoLinks } from "@/components/demo-links";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   UnsupportedVersion,
@@ -17,6 +18,11 @@ const InvoicePageComponent = () => {
       <h1 className="text-2xl font-semibold tracking-tight">
         Invoice Playground
       </h1>
+      <DemoLinks
+        source="apps/web/src/pages/invoice/"
+        docs="initializing-mini-apps:~:text=openInvoice"
+        serverSource="apps/api/src/services/invoice.service.ts"
+      />
       <div className="flex flex-col gap-2">
         <Tabs defaultValue="stars">
           <TabsList variant="line">

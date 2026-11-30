@@ -1,3 +1,4 @@
+import { DemoLinks } from "@/components/demo-links";
 import {
   UnsupportedVersion,
   WebAppVersion,
@@ -15,6 +16,10 @@ const CloudStorageComponent = () => {
       <h1 className="text-2xl font-semibold tracking-tight">
         Cloud Storage Playground
       </h1>
+      <DemoLinks
+        source="apps/web/src/pages/cloud-storage/"
+        docs="cloudstorage"
+      />
       <div className="flex flex-col gap-4">
         <SetItem />
         <GetItem />

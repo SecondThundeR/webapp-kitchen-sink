@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { DemoLinks } from "@/components/demo-links";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { WebAppVersion } from "@/components/web-app-version";
 import { MainButton } from "./components/main-button";
@@ -13,6 +14,7 @@ export const Buttons = () => {
       <h1 className="text-2xl font-semibold tracking-tight">
         Buttons Playground
       </h1>
+      <DemoLinks source="apps/web/src/pages/buttons/" docs="bottombutton" />
       <div className="flex flex-col gap-2">
         <Tabs value={activeTab} onValueChange={setActiveTab}>
           <TabsList variant="line">

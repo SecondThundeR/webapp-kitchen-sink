@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { DemoLinks } from "@/components/demo-links";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { cn } from "@/lib/utils";
@@ -18,6 +19,7 @@ export const RootPage = () => {
         <h1 className="text-2xl font-semibold tracking-tight">
           Telegram Mini Apps Kitchen Sink
         </h1>
+        <DemoLinks source="apps/web/src/pages/root/" docs="webappinitdata" />
         <p className="text-sm text-muted-foreground">
           Bot API: {WebApp.version} · Platform: {WebApp.platform} · Color
           scheme: {colorScheme}

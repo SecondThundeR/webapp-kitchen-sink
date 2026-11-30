@@ -1,3 +1,4 @@
+import { DemoLinks } from "@/components/demo-links";
 import { useTransparentBodyBackground } from "@/hooks/use-transparent-body-background";
 import { isVersionAtLeastFilter } from "@/lib/web-app-version";
 import { ColorCard } from "../../components/color-card";
@@ -27,6 +28,7 @@ export const ThemeParamsPage = () => {
       <h1 className="text-2xl font-semibold tracking-tight pb-2">
         Theme Params Playground
       </h1>
+      <DemoLinks source="apps/web/src/pages/theme-params/" docs="themeparams" />
       <h2 className="text-xl">Customizable colors</h2>
       <p>
         Due to limitations of Telegram Mini Apps API, custom colors aren't

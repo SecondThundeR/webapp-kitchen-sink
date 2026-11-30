@@ -1,4 +1,5 @@
 import { FrownIcon } from "lucide-react";
+import { DemoLinks } from "@/components/demo-links";
 import {
   Empty,
   EmptyDescription,
@@ -42,6 +43,10 @@ const SecureStorageComponent = () => {
       <h1 className="text-2xl font-semibold tracking-tight">
         Secure Storage Playground
       </h1>
+      <DemoLinks
+        source="apps/web/src/pages/secure-storage/"
+        docs="securestorage"
+      />
       <div className="flex flex-col gap-4">
         <SetItem />
         <GetItem />

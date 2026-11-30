@@ -1,6 +1,7 @@
 import { FrownIcon, XIcon } from "lucide-react";
 import { useDeferredValue, useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
+import { DemoLinks } from "@/components/demo-links";
 import {
   Empty,
   EmptyHeader,
@@ -103,9 +104,21 @@ export const HandlersPage = () => {
           </EmptyHeader>
         </Empty>
       ) : (
-        filteredHandlersMapping.map(({ name, Component }) => (
-          <Component key={name} />
-        ))
+        filteredHandlersMapping.map(
+          ({ name, Component, source, serverSource, docs }) => (
+            <section key={name} aria-label={name} className="space-y-2 pb-2">
+              <Component />
+              <DemoLinks
+                source={source}
+                docs={
+                  docs ??
+                  `initializing-mini-apps:~:text=${encodeURIComponent(name)}`
+                }
+                serverSource={serverSource}
+              />
+            </section>
+          ),
+        )
       )}
     </div>
   );

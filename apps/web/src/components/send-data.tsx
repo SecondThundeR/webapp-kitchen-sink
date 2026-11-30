@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { DemoLinks } from "@/components/demo-links";
 import { ExecuteMethodCard } from "@/components/execute-method-card";
 import { useExecuteMethod } from "@/hooks/use-execute-method";
 import { WebApp } from "@/lib/web-app";
@@ -26,7 +27,17 @@ export const SendData = () => {
   });
 
   return (
-    <ExecuteMethodCard methodName="sendData" form={form}>
+    <ExecuteMethodCard
+      methodName="sendData"
+      form={form}
+      footer={
+        <DemoLinks
+          docs="initializing-mini-apps:~:text=sendData"
+          source="apps/web/src/components/send-data.tsx"
+          serverSource="apps/bot/src/bot/features/keyboard.ts"
+        />
+      }
+    >
       <form.AppField name="data">
         {(field) => (
           <field.TextField

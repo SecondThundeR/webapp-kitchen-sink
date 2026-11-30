@@ -1,4 +1,5 @@
 import { AlertCircleIcon } from "lucide-react";
+import { DemoLinks } from "@/components/demo-links";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
@@ -27,6 +28,7 @@ const GyroscopeComponent = () => {
       <h1 className="text-2xl font-semibold tracking-tight pb-2">
         Gyroscope Playground
       </h1>
+      <DemoLinks source="apps/web/src/pages/gyroscope/" docs="gyroscope" />
       {error && (
         <Alert variant="destructive" className="max-w-md">
           <AlertCircleIcon />

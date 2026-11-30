@@ -1,3 +1,4 @@
+import { DemoLinks } from "@/components/demo-links";
 import {
   UnsupportedVersion,
   WebAppVersion,
@@ -13,6 +14,10 @@ const DeviceStorageComponent = () => {
       <h1 className="text-2xl font-semibold tracking-tight">
         Device Storage Playground
       </h1>
+      <DemoLinks
+        source="apps/web/src/pages/device-storage/"
+        docs="devicestorage"
+      />
       <div className="flex flex-col gap-4">
         <SetItem />
         <GetItem />

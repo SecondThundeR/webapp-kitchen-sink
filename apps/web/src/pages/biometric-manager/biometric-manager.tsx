@@ -1,5 +1,6 @@
 import { BanIcon, ScanFaceIcon } from "lucide-react";
 import { useState } from "react";
+import { DemoLinks } from "@/components/demo-links";
 import { LogsViewer } from "@/components/logs-viewer";
 import { Button } from "@/components/ui/button";
 import {
@@ -138,6 +139,10 @@ const BiometricManagerPageComponent = () => {
       <h1 className="text-2xl font-semibold tracking-tight">
         Biometric Manager Playground
       </h1>
+      <DemoLinks
+        source="apps/web/src/pages/biometric-manager/"
+        docs="biometricmanager"
+      />
       <h2 className="text-xl">State</h2>
       <div className="grid grid-cols-2 gap-2">
         <Card>
