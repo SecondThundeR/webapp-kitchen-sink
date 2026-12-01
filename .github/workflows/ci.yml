@@ -51,4 +51,6 @@ jobs:
         env:
           TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}
           PAYMENT_PROVIDER_TOKEN: ${{ secrets.PAYMENT_PROVIDER_TOKEN }}
-        run: node scripts/deploy-serverless.mjs
+        run: |
+          npx --yes --package=@tgcloud/cli@0.2.0 tgcloud fetch
+          node scripts/deploy-serverless.mjs
