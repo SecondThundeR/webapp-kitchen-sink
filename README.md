@@ -42,7 +42,7 @@ The picker uses NecoMoji on lower-performance Android devices and ApplicationEmo
 
 3. Run `pnpm deploy:serverless`. This builds the site, pushes all functions and static files, and syncs Telegram's managed webhook. Use this script for subsequent pushes so that the generated payment module is included. Syncing transfers update delivery for the linked bot and preserves queued updates.
 
-4. Set the test bot's Mini App URL in BotFather to the URL printed by the CLI. Exercise `/start`, `/keyboard` with sendData, and `/minimized`. In the Mini App, try ping, both prepared-item demos, the emoji picker, a test-provider invoice with shipping, and a Stars invoice. Verify the bot confirms the refund and cancels a recurring test subscription. If Telegram rejects the first refund, reply to your payment receipt with `/refund` to retry.
+4. Set the test bot's Mini App URL in BotFather to the URL printed by the CLI. Exercise `/start`, `/keyboard` with sendData, and `/minimized`. In the Mini App, try ping, both prepared-item demos, the emoji picker, a test-provider invoice with shipping, and a Stars invoice. Verify the bot confirms the refund and cancels a recurring test subscription. To retry a refund, reply to that payment receipt with `/refund`. To retry cancellation, reply to the first subscription payment receipt with the same command.
 
 ## Production deployment
 

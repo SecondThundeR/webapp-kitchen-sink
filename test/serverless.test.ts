@@ -16,9 +16,12 @@ registerHooks({
     if (specifier === "sdk") {
       const fixture = `
         export const calls = [];
+        export const failures = new Map();
         export class EndpointError extends Error {}
         export const api = new Proxy({}, {get: (_, method) => async (args) => {
           calls.push([method, args]);
+          const error = failures.get(method)?.shift();
+          if (error) throw error;
           if (method === "createInvoiceLink") return "test-url";
           if (method === "getMe") return { id: 123, username: "test_bot" };
           return { id: "result" };
@@ -32,7 +35,7 @@ registerHooks({
     return next(specifier, context);
   },
 });
-const { calls } = await import("sdk");
+const { calls, failures } = await import("sdk");
 const { default: message } = await import("../tgcloud/handlers/message.js");
 const context = { initData: { user: { id: 42 } } };
 const chat = { type: "private", id: 42 };
@@ -55,27 +58,97 @@ test("launch commands target the active bot's hosted Mini App", async () => {
   }
 });
 
-test("Stars refund and cancellation use the payer and charge from the receipt", async () => {
+const firstPayment = {
+  message_id: 107,
+  chat,
+  from: { id: 42 },
+  successful_payment: {
+    currency: "XTR",
+    telegram_payment_charge_id: "first-charge",
+    is_recurring: true,
+    is_first_recurring: true,
+  },
+};
+
+const firstCharge = { user_id: 42, telegram_payment_charge_id: "first-charge" };
+
+test("a failed chat notification cannot block refund or cancellation", async () => {
+  calls.length = 0;
+  failures.set("sendMessage", [new Error("Message unavailable")]);
+  await assert.rejects(message(firstPayment), /Message unavailable/);
+  assert.deepEqual(calls.slice(0, 2), [
+    ["refundStarPayment", firstCharge],
+    ["editUserStarSubscription", { ...firstCharge, is_canceled: true }],
+  ]);
+});
+
+test("refund retries stop after one transient retry and cancellation still runs", async () => {
+  const unavailable = { code: 503, description: "Service unavailable" };
+  for (const errors of [[unavailable], [unavailable, unavailable]]) {
+    calls.length = 0;
+    failures.set("refundStarPayment", [...errors]);
+    await message(firstPayment);
+    assert.deepEqual(calls.slice(0, 3), [
+      ["refundStarPayment", firstCharge],
+      ["refundStarPayment", firstCharge],
+      ["editUserStarSubscription", { ...firstCharge, is_canceled: true }],
+    ]);
+    const status = calls[3][1].text;
+    assert.match(status, errors.length === 1 ? /refunded/i : /\/refund/);
+    assert.match(status, /renewal is off/i);
+  }
+});
+
+test("rate-limited cancellation reports the wait and preserves the successful refund", async () => {
+  calls.length = 0;
+  failures.set("editUserStarSubscription", [
+    { code: 429, parameters: { retry_after: 12 } },
+  ]);
+  await message(firstPayment);
+  const [method, status] = calls[2];
+  assert.equal(method, "sendMessage");
+  assert.equal(status.reply_parameters.message_id, firstPayment.message_id);
+  assert.match(status.text, /Stars refunded/);
+  assert.match(status.text, /Cancellation unconfirmed.*12 seconds.*\/refund/);
+});
+
+test("renewals refund their own charge and direct cancellation to the first receipt", async () => {
   calls.length = 0;
   await message({
-    chat,
-    from: { id: 42 },
+    ...firstPayment,
     successful_payment: {
       currency: "XTR",
-      telegram_payment_charge_id: "charge",
       is_recurring: true,
+      telegram_payment_charge_id: "renewal-charge",
     },
   });
-  assert.deepEqual(calls.slice(1, 3), [
-    [
-      "refundStarPayment",
-      { user_id: 42, telegram_payment_charge_id: "charge" },
-    ],
-    [
-      "editUserStarSubscription",
-      { user_id: 42, telegram_payment_charge_id: "charge", is_canceled: true },
-    ],
+  assert.deepEqual(calls[0], [
+    "refundStarPayment",
+    { user_id: 42, telegram_payment_charge_id: "renewal-charge" },
   ]);
+  assert.ok(
+    calls.every(([method]: [string]) => method !== "editUserStarSubscription"),
+  );
+  assert.match(calls[1][1].text, /first.*receipt/i);
+});
+
+test("retrying the first receipt can cancel renewal after the payment was already refunded", async () => {
+  calls.length = 0;
+  failures.set("refundStarPayment", [
+    { code: 400, description: "CHARGE_ALREADY_REFUNDED" },
+  ]);
+  await message({
+    chat,
+    from: firstPayment.from,
+    text: "/refund",
+    entities: [{ type: "bot_command", offset: 0, length: 7 }],
+    reply_to_message: firstPayment,
+  });
+  assert.deepEqual(calls.at(-2), [
+    "editUserStarSubscription",
+    { ...firstCharge, is_canceled: true },
+  ]);
+  assert.match(calls.at(-1)[1].text, /renewal is off/i);
 });
 
 test("prepared items and session use verified user data", async () => {

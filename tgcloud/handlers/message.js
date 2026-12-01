@@ -19,9 +19,9 @@ export default async function (message) {
   };
 
   if (message.successful_payment) {
-    await dump(message.successful_payment);
     if (message.successful_payment.currency === "XTR")
       await refundStars(message);
+    await dump(message.successful_payment);
     return;
   }
   if (message.chat.type !== "private") return;

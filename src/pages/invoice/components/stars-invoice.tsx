@@ -111,11 +111,12 @@ export const StarsInvoice = () => {
           <InfoIcon />
           <AlertTitle>Heads up!</AlertTitle>
           <AlertDescription>
-            There is no test payment provider like for regular currency
-            invoices, so you will spend your own stars
+            This demo spends your Telegram Stars. The bot attempts to refund
+            each payment and turn off renewal after the first subscription
+            payment. Check the bot chat for confirmation.
             <br />
-            However, right after a successful payment, the bot will instantly
-            refund your payment (even if it is a subscription)
+            To retry a refund, reply to that payment receipt with /refund. To
+            retry cancellation, reply to the first subscription receipt.
           </AlertDescription>
         </Alert>
         <form.Subscribe selector={(state) => state.isSubmitting}>
