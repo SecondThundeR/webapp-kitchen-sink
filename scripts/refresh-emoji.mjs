@@ -73,9 +73,19 @@ try {
   }
   await mkdir(output, { recursive: true });
   // Publish the manifests after all their referenced files are in place.
-  for (const name of (await readdir(staging)).sort()) {
+  const published = new Set((await readdir(staging)).sort());
+  for (const name of published) {
     await copyFile(join(staging, name), join(output, `${name}.tmp`));
     await rename(join(output, `${name}.tmp`), join(output, name));
+  }
+  for (const entry of await readdir(output, { withFileTypes: true })) {
+    if (
+      entry.isFile() &&
+      /^\d+\.(json|webm|webp)$/.test(entry.name) &&
+      !published.has(entry.name)
+    ) {
+      await rm(join(output, entry.name));
+    }
   }
 } finally {
   await rm(staging, { recursive: true, force: true });

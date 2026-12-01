@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { registerHooks } from "node:module";
 import { test } from "node:test";
 
@@ -201,21 +201,30 @@ test("invoice endpoints validate prices and own payload, currency and credential
   );
 });
 
-test("both emoji manifests reference usable bundled media", () => {
+test("both emoji manifests account for all bundled emoji media", () => {
+  const dir = new URL("../public/", import.meta.url);
+  const mediaPaths = new Set<string>();
   for (const name of ["ApplicationEmoji", "NecoMoji"]) {
-    const dir = new URL("../public/", import.meta.url);
     const { emojis } = JSON.parse(
       readFileSync(new URL(`emoji/${name}.json`, dir), "utf8"),
     );
     assert.ok(emojis.length);
     for (const emoji of emojis) {
       assert.match(emoji.id, /^\d+$/);
+      mediaPaths.add(emoji.file_path);
       const bytes = readFileSync(new URL(emoji.file_path.slice(1), dir));
       if (emoji.is_animated)
         assert.ok(JSON.parse(bytes.toString()).layers.length);
       else if (emoji.is_video) assert.equal(bytes.readUInt32BE(), 0x1a45dfa3);
       else assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
     }
+  }
+  for (const name of readdirSync(new URL("emoji/", dir))) {
+    if (/^\d+\.(json|webm|webp)$/.test(name))
+      assert.ok(
+        mediaPaths.has(`/emoji/${name}`),
+        `Unreferenced emoji: ${name}`,
+      );
   }
 });
 
