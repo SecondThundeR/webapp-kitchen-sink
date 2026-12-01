@@ -1,8 +1,13 @@
 import { api } from "sdk";
+import { sessionUser } from "../lib/session.js";
 
+/**
+ * @param {unknown} _input
+ * @param {import("sdk").EndpointContext} ctx
+ */
 export default async function (_input, ctx) {
   const { id } = await api.savePreparedKeyboardButton({
-    user_id: ctx.initData.user.id,
+    user_id: sessionUser(ctx).id,
     button: {
       text: "Button",
       request_chat: {

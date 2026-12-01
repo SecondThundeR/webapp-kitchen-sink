@@ -1,5 +1,6 @@
 import { api } from "sdk";
 
+/** @param {import("@grammyjs/types").ShippingQuery} query */
 export default async function (query) {
   await api.answerShippingQuery({
     shipping_query_id: query.id,

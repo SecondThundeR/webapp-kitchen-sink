@@ -1,16 +1,23 @@
 import { api } from "sdk";
 import { refundStars } from "../lib/payment.js";
 
+/** @type {Record<string, string>} */
 const prompts = {
   "/start": "Open mini-app with WebApp.expand() call on launch",
   "/keyboard": "Open mini-app with KeyboardButton",
   "/minimized": "Open mini-app without calling WebApp.expand() on launch",
 };
 
+/** @param {import("@grammyjs/types").Message} message */
 export default async function (message) {
   const chat_id = message.chat.id;
+  /**
+   * @param {string} text
+   * @param {Omit<import("@grammyjs/types").Opts<never>["sendMessage"], "chat_id" | "text">} [options]
+   */
   const send = (text, options) =>
     api.sendMessage({ chat_id, text, ...options });
+  /** @param {unknown} value */
   const dump = (value) => {
     const text = JSON.stringify(value, null, 2);
     return send(text, {
@@ -27,15 +34,16 @@ export default async function (message) {
   if (message.chat.type !== "private") return;
 
   const entity = message.entities?.[0];
-  if (entity?.type === "bot_command" && entity.offset === 0) {
+  if (message.text && entity?.type === "bot_command" && entity.offset === 0) {
     const [command, username] = message.text.slice(0, entity.length).split("@");
     if (Object.hasOwn(prompts, command) || command === "/refund") {
       const me = await api.getMe();
-      if (!username || username.toLowerCase() === me.username.toLowerCase()) {
+      if (!username || username.toLowerCase() === me.username?.toLowerCase()) {
         if (command === "/refund") {
           const receipt = message.reply_to_message;
           if (
             receipt?.successful_payment?.currency === "XTR" &&
+            message.from &&
             receipt.from?.id === message.from.id &&
             receipt.chat.id === chat_id
           ) {

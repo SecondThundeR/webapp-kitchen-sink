@@ -1,10 +1,9 @@
-import { EndpointError } from "sdk";
+import { sessionUser } from "../lib/session.js";
 
+/**
+ * @param {unknown} _input
+ * @param {import("sdk").EndpointContext} ctx
+ */
 export default function (_input, ctx) {
-  const user = ctx.initData?.user;
-  if (!user?.id)
-    throw new EndpointError("Telegram session has no user", {
-      code: "UNAUTHORIZED",
-    });
-  return { user };
+  return { user: sessionUser(ctx) };
 }

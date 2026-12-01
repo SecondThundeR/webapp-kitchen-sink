@@ -17,11 +17,13 @@ registerHooks({
       const fixture = `
         export const calls = [];
         export const failures = new Map();
+        export class BotApiError extends Error {}
         export class EndpointError extends Error {}
         export const api = new Proxy({}, {get: (_, method) => async (args) => {
           calls.push([method, args]);
           const error = failures.get(method)?.shift();
-          if (error) throw error;
+          if (error instanceof Error) throw error;
+          if (error) throw Object.assign(new BotApiError(error.description), { description: "" }, error);
           if (method === "createInvoiceLink") return "test-url";
           if (method === "getMe") return { id: 123, username: "test_bot" };
           return { id: "result" };

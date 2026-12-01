@@ -2,7 +2,8 @@
   "files": [],
   "references": [
     { "path": "./tsconfig.app.json" },
-    { "path": "./tsconfig.config.json" }
+    { "path": "./tsconfig.config.json" },
+    { "path": "./tsconfig.tgcloud.json" }
   ],
   "compilerOptions": {
     "paths": {
