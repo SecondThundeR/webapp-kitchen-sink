@@ -44,7 +44,11 @@ The picker uses NecoMoji on lower-performance Android devices and ApplicationEmo
 
 4. Set the test bot's Mini App URL in BotFather to the URL printed by the CLI. Exercise `/start`, `/keyboard` with sendData, and `/minimized`. In the Mini App, try ping, both prepared-item demos, the emoji picker, a test-provider invoice with shipping, and a Stars invoice. Verify the bot confirms the refund and cancels a recurring test subscription. If Telegram rejects the first refund, reply to your payment receipt with `/refund` to retry.
 
-For production, run the same deployment from the repository root using the production bot’s CLI token and payment provider token. [Telegram Serverless guide](https://core.telegram.org/bots/serverless)
+## Production deployment
+
+Add two GitHub Actions repository secrets under **Settings → Secrets and variables → Actions**. Set `TGCLOUD_TOKEN` to the production bot’s Serverless CLI access token and `PAYMENT_PROVIDER_TOKEN` to the payment provider token for that same bot.
+
+On each push to `main`, CI runs lint, tests, type checking, and the build. When they pass, it uploads the built site and functions to Telegram Serverless and syncs the production bot’s webhook. [Telegram Serverless guide](https://core.telegram.org/bots/serverless)
 
 ## Credits
 
