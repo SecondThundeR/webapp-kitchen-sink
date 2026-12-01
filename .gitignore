@@ -13,9 +13,6 @@ node_modules
 # Testing
 coverage
 
-# Turbo
-.turbo
-
 # Vercel
 .vercel
 
@@ -43,4 +40,4 @@ stats.html
 .tgcloud/
 
 # Private server-side module generated during deployment
-/apps/web/tgcloud/lib/paymentConfig.js
+/tgcloud/lib/paymentConfig.js

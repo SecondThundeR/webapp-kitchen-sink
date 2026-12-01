@@ -11,32 +11,31 @@ Use Node 26.14.0 (see `.nvmrc`) and pnpm 12.25.1. From the repository root:
 ```sh
 pnpm install
 pnpm dev
-pnpm --filter @webapp-kitchen-sink/web test
+pnpm test
 pnpm typecheck
 pnpm build
 ```
 
 Vite serves the frontend on port 3001 by default. Local tests exercise the bot and endpoints against a simulated Telegram SDK. Interactive endpoint calls require the Mini App to be opened inside Telegram on its tgcloud origin.
 
-| Location | Purpose |
-| --- | --- |
-| `apps/web/src/` | Mini App UI and typed calls to the backend |
-| `apps/web/tgcloud/endpoints/` | Session validation, regular and Stars invoice links, prepared messages and buttons, ping |
-| `apps/web/tgcloud/handlers/` | Chat commands and messages, callback queries, shipping and checkout |
-| `apps/web/tgcloud/lib/` | Invoice validation and Stars refund handling |
-| `apps/web/public/emoji/` | Bundled emoji packs, served with the frontend |
-| `apps/api/` and `apps/bot/` | Previous Railway services, retained for the transition |
+| Location             | Purpose                                                                                  |
+| -------------------- | ---------------------------------------------------------------------------------------- |
+| `src/`               | Mini App UI and typed calls to the backend                                               |
+| `tgcloud/endpoints/` | Session validation, regular and Stars invoice links, prepared messages and buttons, ping |
+| `tgcloud/handlers/`  | Chat commands and messages, callback queries, shipping and checkout                      |
+| `tgcloud/lib/`       | Invoice validation and Stars refund handling                                             |
+| `public/emoji/`      | Bundled emoji packs, served with the frontend                                            |
 
 ## Emoji packs
 
-The picker uses NecoMoji on lower-performance Android devices and ApplicationEmoji elsewhere. Both manifests and their media are included in a clean build. To refresh them, set `BOT_TOKEN` in your shell and run `pnpm --filter @webapp-kitchen-sink/web refresh:emoji`. Review the changes to `apps/web/public/emoji/` and include them in the next release.
+The picker uses NecoMoji on lower-performance Android devices and ApplicationEmoji elsewhere. Both manifests and their media are included in a clean build. To refresh them, set `BOT_TOKEN` in your shell and run `pnpm refresh:emoji`. Review the changes to `public/emoji/` and include them in the next release.
 
 ## Deploy to a test bot
 
 1. Enable Serverless for the test bot in BotFather. Link a separate checkout with the test bot's CLI access token, or set `TGCLOUD_TOKEN` for the deployment. The CLI token and payment provider token belong to the same test bot.
 
    ```sh
-   (cd apps/web && npx --yes --package=@tgcloud/cli@0.2.0 tgcloud login)
+   npx --yes --package=@tgcloud/cli@0.2.0 tgcloud login
    ```
 
 2. Set `PAYMENT_PROVIDER_TOKEN` from the bot's test payment provider in the deployment environment. The release script creates a private backend module during upload. People with access to the bot's Serverless project can read this module. Keep the token out of Vite variables, client assets, and git.
@@ -45,7 +44,7 @@ The picker uses NecoMoji on lower-performance Android devices and ApplicationEmo
 
 4. Set the test bot's Mini App URL in BotFather to the URL printed by the CLI. Exercise `/start`, `/keyboard` with sendData, and `/minimized`. In the Mini App, try ping, both prepared-item demos, the emoji picker, a test-provider invoice with shipping, and a Stars invoice. Verify the bot confirms the refund and cancels a recurring test subscription. If Telegram rejects the first refund, reply to your payment receipt with `/refund` to retry.
 
-For a production cutover, use the production CLI token and payment provider token and repeat the deployment. Keep the previous Railway release available until the bot, payment flows, and Mini App pass the same checks. To roll back, redeploy the previous frontend revision and restore its external webhook using that revision's deployment script and Railway settings. [Telegram Serverless guide](https://core.telegram.org/bots/serverless)
+For production, run the same deployment from the repository root using the production bot’s CLI token and payment provider token. [Telegram Serverless guide](https://core.telegram.org/bots/serverless)
 
 ## Credits
 

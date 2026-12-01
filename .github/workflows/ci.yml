@@ -41,17 +41,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Cache turbo build
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
-        with:
-          path: node_modules/.cache/turbo
-          key: turbo-${{ runner.os }}-${{ github.sha }}
-          restore-keys: |
-            turbo-${{ runner.os }}-
-
       - run: pnpm lint
-      - run: pnpm --filter @webapp-kitchen-sink/web test
+      - run: pnpm test
       - run: pnpm typecheck
       - run: pnpm build
-        env:
-          VITE_API_URL: https://api.example.test
