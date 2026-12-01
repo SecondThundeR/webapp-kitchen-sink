@@ -32,10 +32,16 @@ The picker uses NecoMoji on lower-performance Android devices and ApplicationEmo
 
 ## Deploy to a test bot
 
-1. Enable Serverless for the test bot in BotFather. Link a separate checkout with the test bot's CLI access token, or set `TGCLOUD_TOKEN` for the deployment. The CLI token and payment provider token belong to the same test bot.
+1. Enable Serverless for the test bot in BotFather and use a separate checkout for that bot. For interactive setup, log in with the test bot's CLI access token. Login also fetches the deployed revision.
 
    ```sh
    npx --yes --package=@tgcloud/cli@0.2.0 tgcloud login
+   ```
+
+   For token-based setup, set `TGCLOUD_TOKEN` to the test bot's CLI access token in your shell. If the bot already has deployed code or a hosted site, fetch its current revision before the first deployment from this checkout.
+
+   ```sh
+   npx --yes --package=@tgcloud/cli@0.2.0 tgcloud fetch
    ```
 
 2. Set `PAYMENT_PROVIDER_TOKEN` from the bot's test payment provider in the deployment environment. The release script creates a private backend module during upload. People with access to the bot's Serverless project can read this module. Keep the token out of Vite variables, client assets, and git.
