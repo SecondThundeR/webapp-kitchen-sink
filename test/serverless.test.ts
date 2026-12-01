@@ -234,6 +234,21 @@ test("keyboard sendData and contacts are echoed in private chats", async () => {
   assert.deepEqual(JSON.parse(calls.at(-1)[1].text), contact);
 });
 
+test("keyboard echoes keep the prefix only when the whole reply fits", async () => {
+  for (const length of [4086, 4087, 4096]) {
+    const data = "x".repeat(length);
+    await message({ chat, web_app_data: { data } });
+    assert.deepEqual(calls.at(-1), [
+      "sendMessage",
+      {
+        chat_id: chat.id,
+        text: length === 4086 ? `Received: ${data}` : data,
+        reply_markup: { remove_keyboard: true },
+      },
+    ]);
+  }
+});
+
 test("callback, shipping and checkout handlers answer their originating queries", async () => {
   const { default: callback } = await import(
     "../tgcloud/handlers/callback_query.js"

@@ -59,7 +59,9 @@ export default async function (message) {
     }
   }
   if (message.web_app_data) {
-    await send(`Received: ${message.web_app_data.data}`, {
+    const data = message.web_app_data.data;
+    const echo = `Received: ${data}`;
+    await send(echo.length <= 4096 ? echo : data, {
       reply_markup: { remove_keyboard: true },
     });
     return;
