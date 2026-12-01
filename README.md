@@ -30,6 +30,8 @@ Vite serves the frontend on port 3001 by default. Local tests exercise the bot a
 
 The picker uses NecoMoji on lower-performance Android devices and ApplicationEmoji elsewhere. Both manifests and their media are included in a clean build. To refresh them, set `BOT_TOKEN` in your shell and run `pnpm refresh:emoji`. Review the changes to `public/emoji/` and include them in the next release.
 
+The **Refresh emoji packs** workflow runs Mondays at 00:00 UTC and can also be started manually. To enable it, add the Telegram Bot API token as a repository Actions secret named `BOT_TOKEN`. Under **Settings → Actions → General → Workflow permissions**, enable **Allow GitHub Actions to create and approve pull requests** so the workflow can open a PR when the packs change. If the token is missing or blank, the workflow skips the refresh.
+
 ## Deploy to a test bot
 
 1. Enable Serverless for the test bot in BotFather and use a separate checkout for that bot. For interactive setup, log in with the test bot's CLI access token. Login also fetches the deployed revision.
