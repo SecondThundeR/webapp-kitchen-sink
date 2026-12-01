@@ -4,7 +4,5 @@ overrides:
   # This release declares style-spec but does not import it in its published files.
   "@vis.gl/react-maplibre@8.1.3>@maplibre/maplibre-gl-style-spec": "-"
 minimumReleaseAgeExclude:
-  - "@tanstack/query-core@5.108.3"
-  - "@tanstack/react-query@5.108.3"
-  - lucide-react@1.78.0 || 1.85.0
+  - lucide-react@1.85.0
   - tailwind-merge@3.7.2
