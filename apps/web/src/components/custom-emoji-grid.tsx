@@ -1,14 +1,6 @@
-import { useQuery } from "@tanstack/react-query";
-import { lazy, Suspense, useEffect, useState } from "react";
-import { API_BASE_URL, authedFetch } from "@/lib/api";
+import { lazy, Suspense } from "react";
+import type { Emoji } from "@/lib/queries";
 import { Button } from "./ui/button";
-
-type Emoji = {
-  id: string;
-  is_video: boolean;
-  is_animated: boolean;
-  file_path: string;
-};
 
 interface CustomEmojiGridProps {
   emojis: Emoji[];
@@ -22,41 +14,6 @@ const DotLottieReact = lazy(() =>
   })),
 );
 
-const fetchEmojiBlob = async (filePath: string) => {
-  const res = await authedFetch(
-    `${API_BASE_URL}/api/v1/emojis/file?path=${encodeURIComponent(filePath)}`,
-  );
-
-  if (!res.ok) return null;
-
-  return res.blob();
-};
-
-function useEmojiObjectUrl(filePath: string) {
-  const { data: blob } = useQuery({
-    queryKey: ["emojiFile", filePath],
-    queryFn: () => fetchEmojiBlob(filePath),
-    staleTime: Infinity,
-    gcTime: Infinity,
-  });
-
-  const [url, setUrl] = useState<string>();
-
-  useEffect(() => {
-    if (!blob) return;
-
-    const objectUrl = URL.createObjectURL(blob);
-    setUrl(objectUrl);
-
-    return () => {
-      URL.revokeObjectURL(objectUrl);
-      setUrl(undefined);
-    };
-  }, [blob]);
-
-  return url;
-}
-
 interface EmojiButtonProps {
   emoji: Emoji;
   isActive: boolean;
@@ -64,34 +21,30 @@ interface EmojiButtonProps {
 }
 
 const EmojiButton = ({ emoji, isActive, onClick }: EmojiButtonProps) => {
-  const emojiUrl = useEmojiObjectUrl(emoji.file_path);
+  const emojiUrl = emoji.file_path;
 
   return (
     <Button onClick={onClick} variant={isActive ? "default" : "ghost"}>
-      {emojiUrl ? (
-        emoji.is_video ? (
-          <video
+      {emoji.is_video ? (
+        <video
+          src={emojiUrl}
+          autoPlay
+          loop
+          muted
+          playsInline
+          style={{ width: 24, height: 24 }}
+        />
+      ) : emoji.is_animated ? (
+        <Suspense fallback="⌛">
+          <DotLottieReact
             src={emojiUrl}
-            autoPlay
+            autoplay
             loop
-            muted
-            playsInline
-            style={{ width: 24, height: 24 }}
+            style={{ height: 24, width: 24 }}
           />
-        ) : emoji.is_animated ? (
-          <Suspense fallback="⌛">
-            <DotLottieReact
-              src={emojiUrl}
-              autoplay
-              loop
-              style={{ height: 24, width: 24 }}
-            />
-          </Suspense>
-        ) : (
-          <img src={emojiUrl} alt="emoji" style={{ width: 24, height: 24 }} />
-        )
+        </Suspense>
       ) : (
-        <span style={{ width: 24, height: 24, display: "inline-block" }} />
+        <img src={emojiUrl} alt="emoji" style={{ width: 24, height: 24 }} />
       )}
     </Button>
   );

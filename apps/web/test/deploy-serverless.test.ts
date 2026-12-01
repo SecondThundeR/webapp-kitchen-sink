@@ -1,47 +1,28 @@
 import assert from "node:assert/strict";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 import { deploy } from "../scripts/deploy-serverless.mjs";
 
-const env = {
-  BOT_TOKEN: "123:test",
-  TGCLOUD_TOKEN: "app123:test",
-  BOT_WEBHOOK: "https://example.test/webhook",
-  BOT_WEBHOOK_SECRET: "test-secret-value",
-  BOT_ALLOWED_UPDATES: '["message","callback_query"]',
-};
-
-for (const status of [0, 1]) {
-  test(`restore webhook after a push that clears it and exits ${status}`, async () => {
-    let url = env.BOT_WEBHOOK;
-    const calls: string[] = [];
-    const exitCode = await deploy({
-      env,
-      push() {
-        calls.push("push");
-        url = "";
-        return { status };
-      },
-      callBotApi(method: string, body?: { url: string }) {
-        calls.push(method);
-        if (method === "setWebhook") {
-          assert.deepEqual(body, {
-            url: env.BOT_WEBHOOK,
-            secret_token: env.BOT_WEBHOOK_SECRET,
-            allowed_updates: ["message", "callback_query"],
-          });
-          url = body.url;
-          return true;
-        }
-        return { url };
-      },
-    });
-    assert.equal(exitCode, status);
-    assert.equal(url, env.BOT_WEBHOOK);
-    assert.deepEqual(calls, [
-      "getWebhookInfo",
-      "push",
-      "setWebhook",
-      "getWebhookInfo",
-    ]);
+for (const failPush of [true, false]) {
+  test(`clean up private payment config and sync only after a successful push (failPush=${failPush})`, (t) => {
+    const dir = mkdtempSync(join(tmpdir(), "tgcloud-test-"));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const config = join(dir, "paymentConfig.js");
+    const calls: string[][] = [];
+    function run(args: string[]) {
+      calls.push(args);
+      assert.match(readFileSync(config, "utf8"), /example-token/);
+      if (failPush) throw new Error("upload failed");
+    }
+    const release = () => deploy("example-token", run, config);
+    if (failPush) assert.throws(release, /upload failed/);
+    else release();
+    assert.equal(existsSync(config), false);
+    assert.deepEqual(
+      calls,
+      failPush ? [["push"]] : [["push"], ["webhook", "sync"]],
+    );
   });
 }

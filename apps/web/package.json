@@ -4,19 +4,20 @@
   "type": "module",
   "private": true,
   "engines": {
-    "node": "26.13.1",
-    "pnpm": ">=12.23.0"
+    "node": "26.14.0",
+    "pnpm": ">=12.25.1"
   },
   "scripts": {
     "dev": "vite",
     "build": "NODE_ENV=production vite build",
-    "deploy:serverless": "pnpm run build && railway run --environment production --service bot -- node scripts/deploy-serverless.mjs",
+    "deploy:serverless": "pnpm run build && node scripts/deploy-serverless.mjs",
     "test": "node --test test/*.test.ts",
     "typecheck": "tsc -p tsconfig.app.json",
     "lint": "biome check",
     "lint:write": "biome check --write",
     "format": "biome format --write .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "refresh:emoji": "node scripts/refresh-emoji.mjs"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",
@@ -25,18 +26,16 @@
     "@tanstack/react-form": "1.33.6",
     "@tanstack/react-query": "5.108.4",
     "@vis.gl/react-maplibre": "8.1.3",
-    "@webapp-kitchen-sink/contracts": "workspace:*",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "eruda": "3.4.3",
-    "hono": "catalog:",
-    "lucide-react": "1.84.0",
+    "lucide-react": "1.85.0",
     "maplibre-gl": "6.20.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-router": "8.5.3",
     "sonner": "2.0.8",
-    "tailwind-merge": "3.7.1",
+    "tailwind-merge": "3.7.2",
     "tailwindcss": "4.3.5",
     "zod": "4.6.7"
   },
@@ -51,5 +50,5 @@
     "tw-animate-css": "1.4.0",
     "vite": "8.4.0"
   },
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.25.1"
 }

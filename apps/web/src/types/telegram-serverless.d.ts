@@ -23,7 +23,7 @@ declare module "telegram-web-app" {
       call(name: string, callback?: ServerlessCallback): void;
       call(
         name: string,
-        input: JsonObject | undefined,
+        input: Record<string, JsonValue | undefined> | undefined,
         callback?: ServerlessCallback,
       ): void;
     };

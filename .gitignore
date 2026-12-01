@@ -41,3 +41,6 @@ stats.html
 
 # Telegram Serverless local project state
 .tgcloud/
+
+# Private server-side module generated during deployment
+/apps/web/tgcloud/lib/paymentConfig.js

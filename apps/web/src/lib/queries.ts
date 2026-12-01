@@ -1,59 +1,41 @@
-import type { InferRequestType } from "hono/client";
-import { api } from "./api";
-import { ApiError } from "./api-error";
+import type { regularInvoicePayload } from "@/pages/invoice/regular-invoice-payload";
+import type { BaseInvoiceSchema } from "@/pages/invoice/schemas";
+import { callEndpoint } from "./api";
+import type { WebApp } from "./web-app";
 
-export async function validateSession() {
-  const res = await api.api.v1.auth.validate.$get();
+export const validateSession = () =>
+  callEndpoint<{ user: NonNullable<typeof WebApp.initDataUnsafe.user> }>(
+    "validateSession",
+  );
 
-  if (!res.ok) throw await ApiError.fromResponse(res);
+export const createInvoiceLink = (
+  body: ReturnType<typeof regularInvoicePayload>,
+) => callEndpoint<{ url: string }>("createRegularInvoice", body);
 
-  return res.json();
-}
+export const createStarsInvoiceLink = (
+  body: BaseInvoiceSchema & { subscription_period?: number },
+) => callEndpoint<{ url: string }>("createStarsInvoice", body);
 
-export type CreateInvoiceLinkData = InferRequestType<
-  typeof api.api.v1.invoices.regular.$post
->["json"];
+export const savePreparedInlineMessage = () =>
+  callEndpoint<{ id: string }>("prepareInlineMessage");
+export const savePreparedKeyboardButton = () =>
+  callEndpoint<{ id: string }>("prepareKeyboardButton");
 
-export async function createInvoiceLink(body: CreateInvoiceLinkData) {
-  const res = await api.api.v1.invoices.regular.$post({ json: body });
+export type Emoji = {
+  id: string;
+  file_path: string;
+  is_animated: boolean;
+  is_video: boolean;
+};
 
-  if (!res.ok) throw await ApiError.fromResponse(res);
-
-  return res.json();
-}
-
-export type CreateStarsInvoiceLinkData = InferRequestType<
-  typeof api.api.v1.invoices.stars.$post
->["json"];
-
-export async function createStarsInvoiceLink(body: CreateStarsInvoiceLinkData) {
-  const res = await api.api.v1.invoices.stars.$post({ json: body });
-
-  if (!res.ok) throw await ApiError.fromResponse(res);
-
-  return res.json();
-}
-
-export async function savePreparedInlineMessage() {
-  const res = await api.api.v1.messages.prepared.$post();
-
-  if (!res.ok) throw await ApiError.fromResponse(res);
-
-  return res.json();
-}
-
-export async function getTestEmojiSet() {
-  const res = await api.api.v1.emojis.$get();
-
-  if (!res.ok) throw await ApiError.fromResponse(res);
-
-  return res.json();
-}
-
-export async function savePreparedKeyboardButton() {
-  const res = await api.api.v1.buttons.prepared.$post();
-
-  if (!res.ok) throw await ApiError.fromResponse(res);
-
-  return res.json();
+export async function getTestEmojiSet(): Promise<{ emojis: Emoji[] }> {
+  const lowEnd =
+    /Telegram-Android\/[\d.]+\s+\([^;]+;\s+Android\s+[^;]+;\s+SDK\s+\d+;\s+(LOW|AVERAGE)\)/.test(
+      navigator.userAgent,
+    );
+  const pack = lowEnd ? "NecoMoji" : "ApplicationEmoji";
+  const response = await fetch(`/emoji/${pack}.json`);
+  if (!response.ok)
+    throw new Error(`Could not load ${pack} (HTTP ${response.status})`);
+  return response.json();
 }

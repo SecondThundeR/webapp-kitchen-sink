@@ -34,7 +34,7 @@ export const SendData = () => {
         <DemoLinks
           docs="initializing-mini-apps:~:text=sendData"
           source="apps/web/src/components/send-data.tsx"
-          serverSource="apps/bot/src/bot/features/keyboard.ts"
+          serverSource="apps/web/tgcloud/handlers/message.js"
         />
       }
     >

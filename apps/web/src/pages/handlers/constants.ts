@@ -135,7 +135,7 @@ export const HANDLERS_MAPPING = [
     name: "shareMessage",
     version: "8.0",
     source: "apps/web/src/pages/handlers/components/share-message.tsx",
-    serverSource: "apps/api/src/services/message.service.ts",
+    serverSource: "apps/web/tgcloud/endpoints/prepareInlineMessage.js",
     Component: ShareMessage,
   },
   {
@@ -160,7 +160,7 @@ export const HANDLERS_MAPPING = [
     name: "requestChat",
     version: "9.6",
     source: "apps/web/src/pages/handlers/components/request-chat.tsx",
-    serverSource: "apps/api/src/services/button.service.ts",
+    serverSource: "apps/web/tgcloud/endpoints/prepareKeyboardButton.js",
     Component: RequestChat,
   },
 ];

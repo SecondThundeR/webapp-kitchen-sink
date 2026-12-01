@@ -1,20 +1,28 @@
-import type { App } from "@webapp-kitchen-sink/contracts";
-import { hc } from "hono/client";
+import { ApiError } from "./api-error";
 import { WebApp } from "./web-app";
 
-const API_BASE_URL = import.meta.env.VITE_API_URL;
+type Input = Parameters<NonNullable<typeof WebApp.Serverless>["call"]>[1];
 
-const authedFetch: typeof fetch = (input, init) => {
-  const headers = new Headers(init?.headers);
-  const initData = WebApp.initData;
-  if (initData && !headers.has("Authorization")) {
-    headers.set("Authorization", `tma ${initData}`);
-  }
-  return fetch(input, { ...init, headers });
-};
-
-export const api = hc<App>(API_BASE_URL, {
-  fetch: authedFetch,
-});
-
-export { API_BASE_URL, authedFetch };
+export function callEndpoint<T>(name: string, input?: Input): Promise<T> {
+  return new Promise((resolve, reject) => {
+    if (!WebApp.Serverless?.call) {
+      reject(
+        new ApiError(
+          "Telegram Serverless is unavailable. Open the hosted Mini App in Telegram.",
+          503,
+        ),
+      );
+      return;
+    }
+    WebApp.Serverless.call(name, input, (error, result) => {
+      if (error) {
+        const unauthorized =
+          error.type === "UNAUTHORIZED" ||
+          error.parameters?.code === "UNAUTHORIZED";
+        reject(new ApiError(error.message, unauthorized ? 401 : error.status));
+      } else {
+        resolve(result as T);
+      }
+    });
+  });
+}

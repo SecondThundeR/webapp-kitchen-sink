@@ -21,7 +21,7 @@ const InvoicePageComponent = () => {
       <DemoLinks
         source="apps/web/src/pages/invoice/"
         docs="initializing-mini-apps:~:text=openInvoice"
-        serverSource="apps/api/src/services/invoice.service.ts"
+        serverSource="apps/web/tgcloud/lib/invoice.js"
       />
       <div className="flex flex-col gap-2">
         <Tabs defaultValue="stars">
