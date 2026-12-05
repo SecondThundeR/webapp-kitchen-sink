@@ -24,7 +24,11 @@ const EmojiButton = ({ emoji, isActive, onClick }: EmojiButtonProps) => {
   const emojiUrl = emoji.file_path;
 
   return (
-    <Button onClick={onClick} variant={isActive ? "default" : "ghost"}>
+    <Button
+      type="button"
+      onClick={onClick}
+      variant={isActive ? "default" : "ghost"}
+    >
       {emoji.is_video ? (
         <video
           src={emojiUrl}

@@ -1,13 +1,20 @@
+import { lazy, Suspense, useId, useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
-import { CustomEmojiPicker } from "@/components/custom-emoji-picker/custom-emoji-picker";
 import { ExecuteMethodCard } from "@/components/execute-method-card";
+import { LoadingScreen } from "@/components/loading-screen";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useExecuteMethod } from "@/hooks/use-execute-method";
 import { WebApp } from "@/lib/web-app";
 
 const isUserPremium = WebApp.initDataUnsafe.user?.is_premium ?? false;
+
+const CustomEmojiPicker = lazy(() =>
+  import("@/components/custom-emoji-picker/custom-emoji-picker").then(
+    ({ CustomEmojiPicker }) => ({ default: CustomEmojiPicker }),
+  ),
+);
 
 const schema = z.object({
   emoji_id: z.string().min(1, "Select a custom emoji"),
@@ -26,6 +33,8 @@ const requestEmojiStatusAccess = () => {
 };
 
 export const SetEmojiStatus = () => {
+  const [isPickerOpen, setIsPickerOpen] = useState(false);
+  const pickerId = useId();
   const { form } = useExecuteMethod({
     methodName: "setEmojiStatus",
     schema,
@@ -75,11 +84,32 @@ export const SetEmojiStatus = () => {
       <form.AppField name="emoji_id">
         {(field) => (
           <field.FieldShell>
-            <CustomEmojiPicker
-              value={field.state.value}
-              onChange={field.handleChange}
-              paginationConfig={{ itemsPerPage: 30 }}
-            />
+            <Button
+              id={field.name}
+              type="button"
+              variant="outline"
+              aria-controls={pickerId}
+              aria-expanded={isPickerOpen}
+              aria-invalid={!field.state.meta.isValid}
+              onClick={() => setIsPickerOpen((open) => !open)}
+            >
+              {isPickerOpen
+                ? "Hide emoji picker"
+                : field.state.value
+                  ? "Change emoji"
+                  : "Choose emoji"}
+            </Button>
+            <div id={pickerId} hidden={!isPickerOpen}>
+              {isPickerOpen ? (
+                <Suspense fallback={<LoadingScreen label="Loading picker…" />}>
+                  <CustomEmojiPicker
+                    value={field.state.value}
+                    onChange={field.handleChange}
+                    paginationConfig={{ itemsPerPage: 30 }}
+                  />
+                </Suspense>
+              ) : null}
+            </div>
           </field.FieldShell>
         )}
       </form.AppField>
