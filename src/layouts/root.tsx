@@ -1,16 +1,20 @@
 import { Outlet, ScrollRestoration, useNavigation } from "react-router";
-import { LoadingScreen } from "@/components/loading-screen";
+import { Spinner } from "@/components/ui/spinner";
 import { useTelegramBackButton } from "@/hooks/use-telegram-back-button";
 
 export const RootLayout = () => {
   useTelegramBackButton();
 
-  const navigation = useNavigation();
-  const isLoading = navigation.state === "loading";
+  const { state } = useNavigation();
 
   return (
     <>
-      {isLoading ? <LoadingScreen /> : <Outlet />}
+      <Outlet />
+      {state === "loading" ? (
+        <div className="pointer-events-none fixed end-4 top-[calc(var(--tg-safe-area-inset-top,0px)+var(--tg-content-safe-area-inset-top,0px)+1rem)] z-20 rounded-full bg-background p-2 shadow-sm">
+          <Spinner aria-label="Loading page" />
+        </div>
+      ) : null}
       <ScrollRestoration />
     </>
   );

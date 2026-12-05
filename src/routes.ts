@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import { createBrowserRouter } from "react-router";
+import { LoadingScreen } from "@/components/loading-screen";
 import { RootLayout } from "@/layouts/root";
 import { RouteError } from "@/layouts/route-error";
 
@@ -116,6 +117,7 @@ export const router = createBrowserRouter([
   {
     path: "/",
     Component: RootLayout,
+    HydrateFallback: LoadingScreen,
     ErrorBoundary: RouteError,
     children: [
       {
