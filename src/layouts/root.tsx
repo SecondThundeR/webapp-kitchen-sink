@@ -1,15 +1,17 @@
 import { Outlet, ScrollRestoration, useNavigation } from "react-router";
 import { Spinner } from "@/components/ui/spinner";
+import { useEruda } from "@/hooks/use-eruda";
 import { useTelegramBackButton } from "@/hooks/use-telegram-back-button";
 
 export const RootLayout = () => {
   useTelegramBackButton();
 
   const { state } = useNavigation();
+  const eruda = useEruda();
 
   return (
     <>
-      <Outlet />
+      <Outlet context={eruda} />
       {state === "loading" ? (
         <div className="pointer-events-none fixed end-4 top-[calc(var(--tg-safe-area-inset-top,0px)+var(--tg-content-safe-area-inset-top,0px)+1rem)] z-20 rounded-full bg-background p-2 shadow-sm">
           <Spinner aria-label="Loading page" />

@@ -1,7 +1,14 @@
 import { BookOpenIcon, CodeXmlIcon, ServerIcon } from "lucide-react";
-import { createContext } from "react";
+import { createContext, type ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 const REPO = "https://github.com/SecondThundeR/webapp-kitchen-sink";
+
+export const demoPillTargetClassName =
+  "group/pill inline-flex items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:min-h-11";
+
+export const demoPillClassName =
+  "inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 font-medium text-muted-foreground transition-colors group-hover/pill:bg-muted group-hover/pill:text-foreground";
 
 interface DemoLinksProps {
   source: string;
@@ -16,7 +23,8 @@ export function DemoLinks({
   docs,
   serverSource,
   compact = false,
-}: DemoLinksProps & { compact?: boolean }) {
+  action,
+}: DemoLinksProps & { compact?: boolean; action?: ReactNode }) {
   const links = [
     {
       label: "Source",
@@ -39,7 +47,7 @@ export function DemoLinks({
 
   return (
     <ul
-      aria-label="Demo references"
+      aria-label={action ? "Demo links and controls" : "Demo references"}
       className={
         compact
           ? "mt-1 flex max-w-full flex-wrap gap-1 pointer-coarse:mt-0"
@@ -49,13 +57,16 @@ export function DemoLinks({
       {links.map(({ label, href, icon: Icon }) => (
         <li key={href}>
           <a
-            className="inline-flex items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:min-h-11"
+            className={demoPillTargetClassName}
             href={href}
             target="_blank"
             rel="noreferrer"
           >
             <span
-              className={`inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground ${compact ? "px-2 py-0.5 text-[11px]" : "px-3 py-1.5 text-xs"}`}
+              className={cn(
+                demoPillClassName,
+                compact ? "px-2 py-0.5 text-[11px]" : "px-3 py-1.5 text-xs",
+              )}
             >
               <Icon aria-hidden="true" size={14} />
               {label}
@@ -63,6 +74,7 @@ export function DemoLinks({
           </a>
         </li>
       ))}
+      {action ? <li>{action}</li> : null}
     </ul>
   );
 }

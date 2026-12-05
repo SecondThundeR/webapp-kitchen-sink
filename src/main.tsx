@@ -1,7 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { ErrorBoundary } from "@/components/error-boundary";
-import { ErudaSwitch } from "@/components/eruda-switch";
 import { launchMode } from "@/lib/launch-params";
 import { WebApp } from "@/lib/web-app";
 
@@ -23,7 +22,6 @@ createRoot(document.getElementById("root") as HTMLDivElement).render(
         <ErrorBoundary>
           <App />
         </ErrorBoundary>
-        {["ios", "android"].includes(WebApp.platform) ? <ErudaSwitch /> : null}
       </div>
     </Providers>
   </StrictMode>,
