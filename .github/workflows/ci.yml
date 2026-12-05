@@ -31,7 +31,7 @@ jobs:
           node-version-file: .nvmrc
 
       - name: Install pnpm
-        run: npm install -g pnpm@12.25.1
+        run: npm install -g pnpm@12.26.0
 
       - name: Resolve pnpm store
         run: echo "STORE_PATH=$(pnpm store path --silent)" >> "$GITHUB_ENV"
