@@ -1,12 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { BanIcon, CircleAlertIcon } from "lucide-react";
+import { lazy, Suspense } from "react";
 import { RouterProvider } from "react-router";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { ApiError } from "@/lib/api-error";
 import { launchMode } from "@/lib/launch-params";
 import { WebApp } from "@/lib/web-app";
-import { SendData } from "./components/send-data";
+import { LoadingScreen } from "./components/loading-screen";
 import {
   Empty,
   EmptyDescription,
@@ -17,6 +18,12 @@ import {
 import { useThemeSync } from "./hooks/use-theme-sync";
 import { validateSession } from "./lib/queries";
 import { router } from "./routes";
+
+const SendData = lazy(() =>
+  import("./components/send-data").then(({ SendData }) => ({
+    default: SendData,
+  })),
+);
 
 function App() {
   const {
@@ -59,7 +66,9 @@ function App() {
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
-          <SendData />
+          <Suspense fallback={<LoadingScreen label="Loading Send Data…" />}>
+            <SendData />
+          </Suspense>
         </div>
       );
     }
