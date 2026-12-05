@@ -45,7 +45,7 @@ function App() {
   useThemeSync();
 
   if (!router) {
-    if (launchMode === "keyboard") {
+    if (launchMode === "keyboard" && WebApp.platform !== "unknown") {
       return (
         <div className="flex flex-col gap-2">
           <Empty className="flex-1">
