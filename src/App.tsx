@@ -17,7 +17,9 @@ import {
 } from "./components/ui/empty";
 import { useThemeSync } from "./hooks/use-theme-sync";
 import { validateSession } from "./lib/queries";
-import { router } from "./routes";
+import { createAppRouter } from "./routes";
+
+const router = WebApp.initData ? createAppRouter() : null;
 
 const SendData = lazy(() =>
   import("./components/send-data").then(({ SendData }) => ({
@@ -33,7 +35,7 @@ function App() {
   } = useQuery({
     queryKey: ["validate"],
     queryFn: validateSession,
-    enabled: !!WebApp.initData,
+    enabled: router !== null,
     staleTime: Infinity,
     refetchOnMount: false,
     refetchOnReconnect: false,
@@ -42,7 +44,7 @@ function App() {
 
   useThemeSync();
 
-  if (!WebApp.initData) {
+  if (!router) {
     if (launchMode === "keyboard") {
       return (
         <div className="flex flex-col gap-2">

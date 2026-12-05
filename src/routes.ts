@@ -113,20 +113,21 @@ export const PLAYGROUND_ROUTES: PlaygroundRoute[] = [
   },
 ];
 
-export const router = createBrowserRouter([
-  {
-    path: "/",
-    Component: RootLayout,
-    HydrateFallback: LoadingScreen,
-    ErrorBoundary: RouteError,
-    children: [
-      {
-        index: true,
-        lazy: async () => ({
-          Component: (await import("@/pages/root/root")).RootPage,
-        }),
-      },
-      ...PLAYGROUND_ROUTES.map(({ path, lazy }) => ({ path, lazy })),
-    ],
-  },
-]);
+export const createAppRouter = () =>
+  createBrowserRouter([
+    {
+      path: "/",
+      Component: RootLayout,
+      HydrateFallback: LoadingScreen,
+      ErrorBoundary: RouteError,
+      children: [
+        {
+          index: true,
+          lazy: async () => ({
+            Component: (await import("@/pages/root/root")).RootPage,
+          }),
+        },
+        ...PLAYGROUND_ROUTES.map(({ path, lazy }) => ({ path, lazy })),
+      ],
+    },
+  ]);
