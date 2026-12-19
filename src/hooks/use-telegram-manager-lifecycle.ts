@@ -2,8 +2,7 @@ import { useEffect } from "react";
 import { WebApp } from "@/lib/web-app";
 
 type TelegramManagerEvent =
-  | "biometricManagerUpdated"
-  | "locationManagerUpdated";
+  "biometricManagerUpdated" | "locationManagerUpdated";
 
 type UseTelegramManagerLifecycleOptions = {
   initialize: () => void;
