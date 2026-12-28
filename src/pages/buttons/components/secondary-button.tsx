@@ -1,7 +1,9 @@
 import { lazy, Suspense } from "react";
-import { DynamicColorCard } from "@/components/dynamic-color-card";
-import { LoadingScreen } from "@/components/loading-screen";
-import { Button } from "@/components/ui/button";
+import { DynamicColorCard } from "@/shared/components/dynamic-color-card";
+import { LoadingScreen } from "@/shared/components/loading-screen";
+import { WebAppVersion } from "@/shared/components/web-app-version";
+import { WebApp } from "@/shared/telegram/web-app";
+import { Button } from "@/shared/ui/button";
 import {
   Card,
   CardContent,
@@ -9,23 +11,19 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Field } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { WebAppVersion } from "@/components/web-app-version";
-import { WebApp } from "@/lib/web-app";
+} from "@/shared/ui/card";
+import { Checkbox } from "@/shared/ui/checkbox";
+import { Field } from "@/shared/ui/field";
+import { Input } from "@/shared/ui/input";
+import { Label } from "@/shared/ui/label";
 import { useSecondaryButton } from "../hooks";
 
 const POSITIONS = ["top", "right", "bottom", "left"] as const;
 
 const LazyCustomEmojiPicker = lazy(() =>
-  import("@/components/custom-emoji-picker/custom-emoji-picker").then(
-    ({ CustomEmojiPicker }) => ({
-      default: CustomEmojiPicker,
-    }),
-  ),
+  import("@/modules/custom-emoji").then(({ CustomEmojiPicker }) => ({
+    default: CustomEmojiPicker,
+  })),
 );
 
 export const SecondaryButton = () => {

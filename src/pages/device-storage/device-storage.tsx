@@ -1,8 +1,8 @@
-import { DemoLinks } from "@/components/demo-links";
+import { DemoLinks } from "@/shared/components/demo-links";
 import {
   UnsupportedVersion,
   WebAppVersion,
-} from "@/components/web-app-version";
+} from "@/shared/components/web-app-version";
 import { Clear } from "./components/clear";
 import { GetItem } from "./components/get-item";
 import { RemoveItem } from "./components/remove-item";

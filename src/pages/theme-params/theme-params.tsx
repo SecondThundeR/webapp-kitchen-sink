@@ -1,8 +1,8 @@
-import { DemoLinks } from "@/components/demo-links";
-import { useTransparentBodyBackground } from "@/hooks/use-transparent-body-background";
-import { isVersionAtLeastFilter } from "@/lib/web-app-version";
-import { ColorCard } from "../../components/color-card";
-import { DynamicColorCard } from "../../components/dynamic-color-card";
+import { ColorCard } from "@/shared/components/color-card";
+import { DemoLinks } from "@/shared/components/demo-links";
+import { DynamicColorCard } from "@/shared/components/dynamic-color-card";
+import { useTransparentBodyBackground } from "@/shared/hooks/use-transparent-body-background";
+import { isVersionAtLeastFilter } from "@/shared/telegram/web-app-version";
 import {
   CUSTOMIZABLE_THEME_FIELDS,
   NON_CUSTOMIZABLE_THEME_FIELDS,

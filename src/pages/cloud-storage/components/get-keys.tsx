@@ -1,5 +1,4 @@
-import { StorageMethodCard } from "@/components/storage-method-card";
-import { cloudStorage } from "../storage";
+import { cloudStorage, StorageMethodCard } from "@/modules/storage";
 
 export const GetKeys = () => {
   return (

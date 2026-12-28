@@ -1,16 +1,16 @@
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
+import { WebApp } from "@/shared/telegram/web-app";
+import { Button } from "@/shared/ui/button";
 import {
   Card,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Spinner } from "@/components/ui/spinner";
-import { savePreparedKeyboardButton } from "@/lib/queries";
-import { WebApp } from "@/lib/web-app";
+} from "@/shared/ui/card";
+import { Spinner } from "@/shared/ui/spinner";
+import { savePreparedKeyboardButton } from "../api";
 
 export const RequestChat = () => {
   const { mutateAsync, isPending } = useMutation({

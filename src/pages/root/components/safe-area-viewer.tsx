@@ -1,5 +1,5 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { WebAppVersion } from "@/components/web-app-version";
+import { WebAppVersion } from "@/shared/components/web-app-version";
+import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui/card";
 import { useSafeAreaInset } from "../hooks";
 
 const SafeAreaViewerComponent = () => {

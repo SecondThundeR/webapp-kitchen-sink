@@ -1,8 +1,8 @@
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
-import { createInvoiceLink, createStarsInvoiceLink } from "@/lib/queries";
-import { WebApp } from "@/lib/web-app";
+import { WebApp } from "@/shared/telegram/web-app";
+import { createInvoiceLink, createStarsInvoiceLink } from "./api";
 import { regularInvoicePayload } from "./regular-invoice-payload";
 import type { InvoiceSchema, StarsInvoiceSchema } from "./schemas";
 

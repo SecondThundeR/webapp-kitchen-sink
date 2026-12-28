@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useState } from "react";
 import type { ViewportChangedCallback } from "telegram-web-app";
-import { WebApp } from "@/lib/web-app";
+import { WebApp } from "@/shared/telegram/web-app";
 
 export const useViewport = () => {
   const [isStateStable, setIsStateStable] = useState(true);

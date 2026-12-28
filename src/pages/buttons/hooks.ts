@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import type { BottomButton, BottomButtonParams } from "telegram-web-app";
-import { WebApp } from "@/lib/web-app";
+import { WebApp } from "@/shared/telegram/web-app";
 
 const SHINE_EFFECT_VERSION = "7.10";
 const POSITION_VERSION = "7.10";

@@ -1,17 +1,17 @@
 import { FrownIcon } from "lucide-react";
-import { DemoLinks } from "@/components/demo-links";
+import { DemoLinks } from "@/shared/components/demo-links";
+import {
+  UnsupportedVersion,
+  WebAppVersion,
+} from "@/shared/components/web-app-version";
+import { WebApp } from "@/shared/telegram/web-app";
 import {
   Empty,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/components/ui/empty";
-import {
-  UnsupportedVersion,
-  WebAppVersion,
-} from "@/components/web-app-version";
-import { WebApp } from "@/lib/web-app";
+} from "@/shared/ui/empty";
 import { Clear } from "./components/clear";
 import { GetItem } from "./components/get-item";
 import { RemoveItem } from "./components/remove-item";

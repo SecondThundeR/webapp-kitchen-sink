@@ -1,7 +1,9 @@
 import { z } from "zod";
-import { ExecuteMethodCard } from "@/components/execute-method-card";
-import { useExecuteMethod } from "@/hooks/use-execute-method";
-import { WebApp } from "@/lib/web-app";
+import {
+  ExecuteMethodCard,
+  useExecuteMethod,
+} from "@/modules/method-execution";
+import { WebApp } from "@/shared/telegram/web-app";
 
 const MAX_LINK_LENGTH = 4096;
 

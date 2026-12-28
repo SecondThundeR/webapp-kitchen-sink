@@ -1,10 +1,10 @@
-import { DemoLinks } from "@/components/demo-links";
-import { Button } from "@/components/ui/button";
+import { DemoLinks } from "@/shared/components/demo-links";
 import {
   UnsupportedVersion,
   WebAppVersion,
-} from "@/components/web-app-version";
-import { WebApp } from "@/lib/web-app";
+} from "@/shared/components/web-app-version";
+import { WebApp } from "@/shared/telegram/web-app";
+import { Button } from "@/shared/ui/button";
 import {
   HAPTIC_FEEDBACK_IMPACT_OCCURED_VALUES,
   HAPTIC_FEEDBACK_NOTIFICATION_OCCURED_VALUES,

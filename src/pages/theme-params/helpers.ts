@@ -1,7 +1,7 @@
 import type { ThemeParams } from "telegram-web-app";
-import { DARK_THEME_COLOR, LIGHT_THEME_COLOR } from "@/constants/colors";
-import { WebApp } from "@/lib/web-app";
-import { requiresVersion } from "@/lib/web-app-version";
+import { DARK_THEME_COLOR, LIGHT_THEME_COLOR } from "@/shared/lib/colors";
+import { WebApp } from "@/shared/telegram/web-app";
+import { requiresVersion } from "@/shared/telegram/web-app-version";
 import { COLOR_TO_METHOD_MAPPING } from "./constants";
 
 type ColorsThemeKeys = Extract<

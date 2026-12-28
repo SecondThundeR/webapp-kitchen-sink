@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useState } from "react";
 import type { GyroscopeFailedCallback } from "telegram-web-app";
-import { WebApp } from "@/lib/web-app";
+import { WebApp } from "@/shared/telegram/web-app";
 
 export const useGyroscope = () => {
   const [isStarted, setIsStarted] = useState(() => WebApp.Gyroscope.isStarted);

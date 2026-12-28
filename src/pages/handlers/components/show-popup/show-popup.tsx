@@ -1,15 +1,15 @@
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
+import { handleFormSubmit, useAppForm } from "@/shared/form/form";
+import { WebApp } from "@/shared/telegram/web-app";
+import { Button } from "@/shared/ui/button";
 import {
   Card,
   CardContent,
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { FieldGroup, FieldLegend, FieldSet } from "@/components/ui/field";
-import { handleFormSubmit, useAppForm } from "@/lib/form";
-import { WebApp } from "@/lib/web-app";
+} from "@/shared/ui/card";
+import { FieldGroup, FieldLegend, FieldSet } from "@/shared/ui/field";
 import { ButtonItem } from "./components/button-item";
 import { showPopupFormOptions } from "./form-options";
 import { showPopupSchema } from "./schema";

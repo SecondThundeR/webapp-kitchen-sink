@@ -1,16 +1,16 @@
 import { useEffect, useEffectEvent, useState } from "react";
-import { LogsViewer } from "@/components/logs-viewer";
+import { LogsViewer } from "@/shared/components/logs-viewer";
+import { WebAppVersion } from "@/shared/components/web-app-version";
+import { useLogs } from "@/shared/hooks/use-logs";
+import { booleanToYesNoString } from "@/shared/lib/format";
+import { WebApp } from "@/shared/telegram/web-app";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { WebAppVersion } from "@/components/web-app-version";
-import { useLogs } from "@/hooks/use-logs";
-import { WebApp } from "@/lib/web-app";
-import { booleanToYesNoString } from "@/utils/format";
+} from "@/shared/ui/card";
 
 const IsActiveViewerComponent = () => {
   const [isActive, setIsActive] = useState(() => WebApp.isActive);

@@ -1,27 +1,27 @@
 import { AlertCircleIcon } from "lucide-react";
-import { DemoLinks } from "@/components/demo-links";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
+import { DemoLinks } from "@/shared/components/demo-links";
+import {
+  UnsupportedVersion,
+  WebAppVersion,
+} from "@/shared/components/web-app-version";
+import { booleanToYesNoString } from "@/shared/lib/format";
+import { Alert, AlertDescription, AlertTitle } from "@/shared/ui/alert";
+import { Button } from "@/shared/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
+} from "@/shared/ui/card";
+import { Checkbox } from "@/shared/ui/checkbox";
 import {
   Field,
   FieldContent,
   FieldDescription,
   FieldGroup,
   FieldLabel,
-} from "@/components/ui/field";
-import {
-  UnsupportedVersion,
-  WebAppVersion,
-} from "@/components/web-app-version";
-import { booleanToYesNoString } from "@/utils/format";
+} from "@/shared/ui/field";
 import { useDeviceOrientation } from "./hooks";
 
 const DeviceOrientationComponent = () => {

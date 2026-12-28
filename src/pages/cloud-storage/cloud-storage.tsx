@@ -1,8 +1,8 @@
-import { DemoLinks } from "@/components/demo-links";
+import { DemoLinks } from "@/shared/components/demo-links";
 import {
   UnsupportedVersion,
   WebAppVersion,
-} from "@/components/web-app-version";
+} from "@/shared/components/web-app-version";
 import { GetItem } from "./components/get-item";
 import { GetItems } from "./components/get-items";
 import { GetKeys } from "./components/get-keys";

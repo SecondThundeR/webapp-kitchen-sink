@@ -1,5 +1,5 @@
 import { formOptions } from "@tanstack/react-form";
-import { submitValidationLogic } from "@/lib/form";
+import { submitValidationLogic } from "@/shared/form/form";
 import {
   type InvoiceSchemaInput,
   invoiceSchema,

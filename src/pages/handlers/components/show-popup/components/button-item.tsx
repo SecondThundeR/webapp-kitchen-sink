@@ -1,14 +1,14 @@
 import { useSelector } from "@tanstack/react-form";
-import { Button } from "@/components/ui/button";
+import { withForm } from "@/shared/form/form";
+import { Button } from "@/shared/ui/button";
 import {
   Card,
   CardContent,
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { FieldGroup } from "@/components/ui/field";
-import { withForm } from "@/lib/form";
+} from "@/shared/ui/card";
+import { FieldGroup } from "@/shared/ui/field";
 import { BUTTON_TYPES, TEXT_REQUIRED_TYPES } from "../constants";
 import { showPopupFormOptions } from "../form-options";
 

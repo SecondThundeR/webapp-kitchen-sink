@@ -1,11 +1,11 @@
-import { DemoLinks } from "@/components/demo-links";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { DemoLinks } from "@/shared/components/demo-links";
 import {
   UnsupportedVersion,
   WebAppVersion,
-} from "@/components/web-app-version";
-import { useTransparentBodyBackground } from "@/hooks/use-transparent-body-background";
-import { WebApp } from "@/lib/web-app";
+} from "@/shared/components/web-app-version";
+import { useTransparentBodyBackground } from "@/shared/hooks/use-transparent-body-background";
+import { WebApp } from "@/shared/telegram/web-app";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/ui/tabs";
 import { CurrencyInvoice } from "./components/currency-invoice";
 import { StarsInvoice } from "./components/stars-invoice";
 

@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useState } from "react";
 import type { DeviceOrientationFailedCallback } from "telegram-web-app";
-import { WebApp } from "@/lib/web-app";
+import { WebApp } from "@/shared/telegram/web-app";
 
 export const useDeviceOrientation = () => {
   const [needAbsolute, setNeedAbsolute] = useState(false);

@@ -2,15 +2,20 @@ import { BanIcon, LocateOffIcon } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 import { toast } from "sonner";
 import type { LocationData } from "telegram-web-app";
-import { DemoLinks } from "@/components/demo-links";
-import { Button } from "@/components/ui/button";
+import { DemoLinks } from "@/shared/components/demo-links";
+import {
+  UnsupportedVersion,
+  WebAppVersion,
+} from "@/shared/components/web-app-version";
+import { booleanToYesNoString } from "@/shared/lib/format";
+import { Button } from "@/shared/ui/button";
 import {
   Card,
   CardAction,
   CardContent,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from "@/shared/ui/card";
 import {
   Empty,
   EmptyContent,
@@ -18,13 +23,8 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/components/ui/empty";
-import { Spinner } from "@/components/ui/spinner";
-import {
-  UnsupportedVersion,
-  WebAppVersion,
-} from "@/components/web-app-version";
-import { booleanToYesNoString } from "@/utils/format";
+} from "@/shared/ui/empty";
+import { Spinner } from "@/shared/ui/spinner";
 import { useLocation } from "./hooks";
 
 const LocationMap = lazy(() =>

@@ -1,5 +1,4 @@
-import { StorageMethodCard } from "@/components/storage-method-card";
-import { secureStorage } from "../storage";
+import { StorageMethodCard, secureStorage } from "@/modules/storage";
 
 export const Clear = () => {
   return (

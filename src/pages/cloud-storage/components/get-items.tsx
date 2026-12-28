@@ -1,8 +1,10 @@
 import { useState } from "react";
-import { ExecuteMethodCard } from "@/components/execute-method-card";
-import { useExecuteMethod } from "@/hooks/use-execute-method";
+import {
+  ExecuteMethodCard,
+  useExecuteMethod,
+} from "@/modules/method-execution";
+import { cloudStorage } from "@/modules/storage";
 import { keysSchema } from "../schemas";
-import { cloudStorage } from "../storage";
 
 export const GetItems = () => {
   const [values, setValues] = useState<Record<string, string> | null>(null);

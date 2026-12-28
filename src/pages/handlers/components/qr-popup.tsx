@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
+import { WebApp } from "@/shared/telegram/web-app";
+import { Button } from "@/shared/ui/button";
 import {
   Card,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { WebApp } from "@/lib/web-app";
+} from "@/shared/ui/card";
 
 const scanQrPopupClosedHandler = () => {
   toast.info("User closed scan QR popup");

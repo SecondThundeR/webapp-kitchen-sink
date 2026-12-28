@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useState } from "react";
-import { WebApp } from "@/lib/web-app";
+import { WebApp } from "@/shared/telegram/web-app";
 import { CUSTOMIZABLE_THEME_FIELDS } from "./constants";
 import { resetColorsTheme } from "./helpers";
 

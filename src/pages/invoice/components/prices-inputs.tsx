@@ -1,13 +1,13 @@
-import { Button } from "@/components/ui/button";
+import { withFieldGroup } from "@/shared/form/form";
+import { Button } from "@/shared/ui/button";
 import {
   Card,
   CardContent,
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { FieldGroup, FieldLegend, FieldSet } from "@/components/ui/field";
-import { withFieldGroup } from "@/lib/form";
+} from "@/shared/ui/card";
+import { FieldGroup, FieldLegend, FieldSet } from "@/shared/ui/field";
 import type { BaseInvoiceSchemaInput } from "../schemas";
 
 export interface PriceAmountLimit {

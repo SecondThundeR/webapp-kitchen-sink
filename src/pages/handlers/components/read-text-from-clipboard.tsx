@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { WebApp } from "@/shared/telegram/web-app";
+import { Button } from "@/shared/ui/button";
 import {
   Card,
   CardContent,
@@ -7,8 +8,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { WebApp } from "@/lib/web-app";
+} from "@/shared/ui/card";
 
 export const ReadTextFromClipboard = () => {
   const [lastInvokeAt, setLastInvokeAt] = useState<Date | null>(null);

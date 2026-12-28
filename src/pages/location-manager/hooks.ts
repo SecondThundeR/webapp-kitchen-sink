@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import type { LocationData } from "telegram-web-app";
-import { useTelegramManagerLifecycle } from "@/hooks/use-telegram-manager-lifecycle";
-import { WebApp } from "@/lib/web-app";
+import { useTelegramManagerLifecycle } from "@/shared/telegram/use-telegram-manager-lifecycle";
+import { WebApp } from "@/shared/telegram/web-app";
 
 export const useLocation = () => {
   const [isInited, setIsInited] = useState(

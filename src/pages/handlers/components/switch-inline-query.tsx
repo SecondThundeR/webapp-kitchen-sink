@@ -1,15 +1,17 @@
 import { z } from "zod";
-import { ExecuteMethodCard } from "@/components/execute-method-card";
-import { Checkbox } from "@/components/ui/checkbox";
+import {
+  ExecuteMethodCard,
+  useExecuteMethod,
+} from "@/modules/method-execution";
+import { WebApp } from "@/shared/telegram/web-app";
+import { Checkbox } from "@/shared/ui/checkbox";
 import {
   Field,
   FieldGroup,
   FieldLabel,
   FieldLegend,
   FieldSet,
-} from "@/components/ui/field";
-import { useExecuteMethod } from "@/hooks/use-execute-method";
-import { WebApp } from "@/lib/web-app";
+} from "@/shared/ui/field";
 
 const CHAT_TYPES = ["users", "bots", "groups", "channels"] as const;
 

@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { DemoLinks } from "@/components/demo-links";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { WebAppVersion } from "@/components/web-app-version";
+import { DemoLinks } from "@/shared/components/demo-links";
+import { WebAppVersion } from "@/shared/components/web-app-version";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/ui/tabs";
 import { MainButton } from "./components/main-button";
 import { SecondaryButton } from "./components/secondary-button";
 import { SettingsButton } from "./components/settings-button";

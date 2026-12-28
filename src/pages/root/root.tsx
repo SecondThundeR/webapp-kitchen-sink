@@ -1,25 +1,28 @@
 import { TerminalIcon } from "lucide-react";
-import { Link, useOutletContext } from "react-router";
+import { Link } from "react-router";
 import {
   DemoLinks,
   demoPillClassName,
   demoPillTargetClassName,
-} from "@/components/demo-links";
-import { Card, CardHeader, CardTitle } from "@/components/ui/card";
-import { Spinner } from "@/components/ui/spinner";
-import { useColorScheme } from "@/hooks/use-color-scheme";
-import type { useEruda } from "@/hooks/use-eruda";
-import { cn } from "@/lib/utils";
-import { WebApp } from "@/lib/web-app";
-import { PLAYGROUND_ROUTES } from "@/routes";
+} from "@/shared/components/demo-links";
+import { cn } from "@/shared/lib/utils";
+import { useColorScheme } from "@/shared/telegram/use-color-scheme";
+import { WebApp } from "@/shared/telegram/web-app";
+import { Card, CardHeader, CardTitle } from "@/shared/ui/card";
+import { Spinner } from "@/shared/ui/spinner";
 import { InitDataViewer } from "./components/init-data-viewer";
 import { IsActiveViewer } from "./components/is-active-viewer";
 import { SafeAreaViewer } from "./components/safe-area-viewer";
 import { ViewportViewer } from "./components/viewport-viewer";
 
-export const RootPage = () => {
+export const RootPage = ({
+  links,
+  eruda,
+}: {
+  eruda: { enabled: boolean; loading: boolean; toggle: () => void };
+  links: readonly { path: string; title: string }[];
+}) => {
   const colorScheme = useColorScheme();
-  const eruda = useOutletContext<ReturnType<typeof useEruda>>();
 
   return (
     <div className="flex flex-col gap-2">
@@ -71,15 +74,14 @@ export const RootPage = () => {
       <IsActiveViewer />
       <h2 className="text-xl">Playgrounds</h2>
       <div className="grid grid-cols-2 gap-2">
-        {PLAYGROUND_ROUTES.map(({ path, title }, index) => (
+        {links.map(({ path, title }, index) => (
           <Link
             key={path}
             to={path}
             className={cn({
               "col-span-2":
                 // Is last element and amount of elements is not even
-                index === PLAYGROUND_ROUTES.length - 1 &&
-                PLAYGROUND_ROUTES.length % 2 !== 0,
+                index === links.length - 1 && links.length % 2 !== 0,
             })}
           >
             <Card className="h-full">

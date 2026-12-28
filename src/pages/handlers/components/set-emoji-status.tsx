@@ -1,19 +1,21 @@
 import { lazy, Suspense, useId, useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
-import { ExecuteMethodCard } from "@/components/execute-method-card";
-import { LoadingScreen } from "@/components/loading-screen";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useExecuteMethod } from "@/hooks/use-execute-method";
-import { WebApp } from "@/lib/web-app";
+import {
+  ExecuteMethodCard,
+  useExecuteMethod,
+} from "@/modules/method-execution";
+import { LoadingScreen } from "@/shared/components/loading-screen";
+import { WebApp } from "@/shared/telegram/web-app";
+import { Button } from "@/shared/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui/card";
 
 const isUserPremium = WebApp.initDataUnsafe.user?.is_premium ?? false;
 
 const CustomEmojiPicker = lazy(() =>
-  import("@/components/custom-emoji-picker/custom-emoji-picker").then(
-    ({ CustomEmojiPicker }) => ({ default: CustomEmojiPicker }),
-  ),
+  import("@/modules/custom-emoji").then(({ CustomEmojiPicker }) => ({
+    default: CustomEmojiPicker,
+  })),
 );
 
 const schema = z.object({

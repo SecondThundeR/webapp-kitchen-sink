@@ -1,5 +1,5 @@
 import type { ThemeParams } from "telegram-web-app";
-import type { Prettify } from "@/types/general";
+import type { Prettify } from "@/shared/lib/general";
 
 type ThemeKeys = Prettify<keyof ThemeParams>;
 

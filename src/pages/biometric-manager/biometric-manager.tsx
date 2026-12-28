@@ -1,8 +1,14 @@
 import { BanIcon, ScanFaceIcon } from "lucide-react";
 import { useState } from "react";
-import { DemoLinks } from "@/components/demo-links";
-import { LogsViewer } from "@/components/logs-viewer";
-import { Button } from "@/components/ui/button";
+import { DemoLinks } from "@/shared/components/demo-links";
+import { LogsViewer } from "@/shared/components/logs-viewer";
+import {
+  UnsupportedVersion,
+  WebAppVersion,
+} from "@/shared/components/web-app-version";
+import { useLogs } from "@/shared/hooks/use-logs";
+import { booleanToYesNoString } from "@/shared/lib/format";
+import { Button } from "@/shared/ui/button";
 import {
   Card,
   CardContent,
@@ -10,7 +16,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from "@/shared/ui/card";
 import {
   Empty,
   EmptyContent,
@@ -18,15 +24,9 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/components/ui/empty";
-import { Input } from "@/components/ui/input";
-import { Spinner } from "@/components/ui/spinner";
-import {
-  UnsupportedVersion,
-  WebAppVersion,
-} from "@/components/web-app-version";
-import { useLogs } from "@/hooks/use-logs";
-import { booleanToYesNoString } from "@/utils/format";
+} from "@/shared/ui/empty";
+import { Input } from "@/shared/ui/input";
+import { Spinner } from "@/shared/ui/spinner";
 import { useBiometricManager } from "./hooks";
 
 const BiometricManagerPageComponent = () => {

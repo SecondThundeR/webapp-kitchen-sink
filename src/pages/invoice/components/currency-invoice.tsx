@@ -1,9 +1,9 @@
 import { InfoIcon } from "lucide-react";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
-import { FieldGroup, FieldSeparator } from "@/components/ui/field";
-import { Spinner } from "@/components/ui/spinner";
-import { handleFormSubmit, useAppForm } from "@/lib/form";
+import { handleFormSubmit, useAppForm } from "@/shared/form/form";
+import { Alert, AlertDescription, AlertTitle } from "@/shared/ui/alert";
+import { Button } from "@/shared/ui/button";
+import { FieldGroup, FieldSeparator } from "@/shared/ui/field";
+import { Spinner } from "@/shared/ui/spinner";
 import {
   CURRENCIES,
   MAX_DESCRIPTION_LENGTH,

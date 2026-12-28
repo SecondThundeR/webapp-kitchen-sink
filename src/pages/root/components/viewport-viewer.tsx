@@ -1,13 +1,13 @@
-import { Button } from "@/components/ui/button";
+import { booleanToYesNoString } from "@/shared/lib/format";
+import { WebApp } from "@/shared/telegram/web-app";
+import { Button } from "@/shared/ui/button";
 import {
   Card,
   CardContent,
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { WebApp } from "@/lib/web-app";
-import { booleanToYesNoString } from "@/utils/format";
+} from "@/shared/ui/card";
 import { useViewport } from "../hooks";
 
 export const ViewportViewer = () => {

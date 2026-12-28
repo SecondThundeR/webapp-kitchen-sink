@@ -1,6 +1,6 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { WebApp } from "@/lib/web-app";
+import { WebApp } from "@/shared/telegram/web-app";
+import { Button } from "@/shared/ui/button";
+import { Card, CardFooter, CardHeader, CardTitle } from "@/shared/ui/card";
 
 export const Close = () => {
   return (

@@ -1,14 +1,14 @@
 import { useEffect, useEffectEvent, useState } from "react";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
+import { WebApp } from "@/shared/telegram/web-app";
+import { Button } from "@/shared/ui/button";
 import {
   Card,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { WebApp } from "@/lib/web-app";
+} from "@/shared/ui/card";
 
 export const AddToHomeScreen = () => {
   const [homeScreenStatus, setHomeScreenStatus] = useState("unknown");

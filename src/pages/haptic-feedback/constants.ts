@@ -1,4 +1,4 @@
-import type { WebApp } from "@/lib/web-app";
+import type { WebApp } from "@/shared/telegram/web-app";
 
 export const HAPTIC_FEEDBACK_IMPACT_OCCURED_VALUES: Parameters<
   (typeof WebApp)["HapticFeedback"]["impactOccurred"]

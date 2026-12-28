@@ -1,21 +1,16 @@
 import { FrownIcon, XIcon } from "lucide-react";
 import { useDeferredValue, useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
-import { DemoLinksContext } from "@/components/demo-links";
-import {
-  Empty,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty";
+import { DemoLinksContext } from "@/shared/components/demo-links";
+import { WebApp } from "@/shared/telegram/web-app";
+import { isVersionAtLeastFilter } from "@/shared/telegram/web-app-version";
+import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from "@/shared/ui/empty";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from "@/components/ui/input-group";
-import { WebApp } from "@/lib/web-app";
-import { isVersionAtLeastFilter } from "@/lib/web-app-version";
+} from "@/shared/ui/input-group";
 import { HANDLERS_MAPPING } from "./constants";
 
 const SEARCH_DEBOUNCE_MS = 300;
