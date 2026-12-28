@@ -6,7 +6,7 @@ A React and Vite playground for the Telegram Mini App SDK. Telegram Serverless h
 
 ## Development
 
-Use Node 26.15.1 (see `.nvmrc`) and pnpm 12.30.1. From the repository root:
+Use Node 26.15.1 (see `.nvmrc`) and pnpm 12.31.0. From the repository root:
 
 ```sh
 pnpm install
